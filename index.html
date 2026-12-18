@@ -445,7 +445,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v15';
+const KEY='lucita85-production-board-v16';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -490,8 +490,8 @@ const CARDS=[
     ['Confirm Auntie Priscilla mic, karaoke & sound system cables (HDMI / USB-C / aux)',22],
     ["AV walkthrough: tribute video, brother's video, karaoke lyrics",29],
     ['Day-of sound & projector check (whole-day setup available)',30]]},
-  {id:'decor',pillar:'venue',title:'Decorations: Philippines to Iceland (Auntie Priscilla)',owner:'Edgar',items:[
-    ['Confirm decor & tablecloth count with Auntie Priscilla & Nanet (~22 tables incl. buffet/cake)',22],
+  {id:'decor',pillar:'venue',title:'Decorations: Philippines to Iceland (LOCKED · Auntie Priscilla)',owner:'Edgar',items:[
+    ['Decor & tablecloths confirmed (LOCKED IN · covered by Auntie Priscilla)',22],
     ['DIY photo timeline (guest-contributed photos + small print run)',26],
     ['Set up String Map Pin station (world map on foam board, pushpins, 2 yarn colors: journey to Iceland + where kids have gone)',26],
     ['Welcome sign and memory guestbook table',27],
@@ -534,7 +534,7 @@ const TABLE_GEO=[
 ];
 function seed(){
   return {
-    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', currency:'ISK', notes:'',
+    v:1, done:{'decor-0':true}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', currency:'ISK', notes:'',
     hc:{adults:64,kids:16,elderly:6},
     tables:{
       head:{name:'Lucita & immediate family',seats:10,note:'Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen, a little back from the speakers.'},
@@ -549,7 +549,7 @@ function seed(){
       kids:{name:"Kids' corner",seats:14,note:'Kids ages 4–11. Kept away from the bar and the balcony door. Coloring and crafts here.'}
     },
     shout:[
-      {id:'priscilla',name:'Auntie Priscilla',why:'She brought Lucita to Iceland and encouraged her to stay, and covered Veislusalur ÍR, mic, sound system, karaoke, decor, and tablecloths. Her thank-you opens The Crossing chapter.',ready:false,fixed:true},
+      {id:'priscilla',name:'Auntie Priscilla',why:'She brought Lucita to Iceland and encouraged her to stay, and covered Veislusalur ÍR, mic, sound system, karaoke, decor, tablecloths, extra chairs, and plates. Her thank-you opens The Crossing chapter.',ready:false,fixed:true},
       {id:'nanet',name:'Nanet',why:'Helped provide tablecloths and venue setup support.',ready:false,fixed:false},
       {id:'cakes',name:'Our cake makers',why:'Family and friends who baked and brought cakes. Read every name aloud just before the candles.',who:'',ready:false,fixed:true}
     ],
@@ -566,10 +566,10 @@ function seed(){
       {id:'b3',item:'Main & family cakes (covered by cake makers · candles from home)',est:0,act:0},
       {id:'b4',item:'Alcohol (parked for now · BYOB / family sponsors TBD)',est:0,act:''},
       {id:'b5',item:'Sodas (Costco: 2× Coke 6×2L, 1× Coke Zero 6×2L, 1× Sprite, 1× Fanta = 9,195 kr) + coffee/tea/ice',est:11700,act:''},
-      {id:'b6',item:'Tablecloths (provided by Auntie Priscilla & Nanet)',est:0,act:0},
-      {id:'b7',item:'ÍR real dishes, cutlery & glasses (100% venue dishware + family dishwasher crew)',est:0,act:0},
+      {id:'b6',item:'Tablecloths (LOCKED IN · covered by Auntie Priscilla)',est:0,act:0},
+      {id:'b7',item:'Plates, cutlery, glasses & extra chairs (LOCKED IN · covered, family dishwasher crew)',est:0,act:0},
       {id:'b8',item:'Supplies (within $200 USD cap): Costco Duni 250 napkins (999) + Kirkland 200m foil (3,399) + trash bags',est:5400,act:''},
-      {id:'b9',item:'Decor (provided by Auntie Priscilla)',est:0,act:0},
+      {id:'b9',item:'Decor (LOCKED IN · covered by Auntie Priscilla)',est:0,act:0},
       {id:'b10',item:'String Map Pin station (part of $200 USD cap: reuse board/map, pins, 2-color yarn)',est:5000,act:''},
       {id:'b11',item:'DIY photo timeline prints (part of $200 USD cap: guests bring photos + small print run)',est:5000,act:''},
       {id:'b12',item:'Karaoke (provided by Auntie Priscilla)',est:0,act:0}
@@ -947,7 +947,7 @@ function qtyGroups(){
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
    {title:'Venue supplies & dishware (Labor-Powered)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 1 bulk plate SKU (dinner + cake), 1 bulk cutlery box, 1 bulk napkin pack. Buy Mon Dec 28.':S.dishMode==='hybrid'?'Hybrid mode: ÍR real dinnerware (+ 2-min dishwasher); 1 bulk plate SKU + bulk forks for cake. Buy Mon Dec 28.':'ÍR Real Dishes mode (0 kr): 100% ÍR plates, cutlery & glasses with family crew running the 2-min commercial dishwasher.',rows:S.dishMode==='zerodish'?[
-     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
+     ['Tablecloths (dúkar)','LOCKED IN · covered by Auntie Priscilla',null,'Locked in'],
      ['All-purpose plates (1 bulk SKU)','Dinner + cake on the same plate (~2 per guest + 20 spare)',(A,K)=>(A+K)*2+20,'plates'],
      ['Bulk cutlery (1 combo box)','Costco 300-ct box · same forks/knives for dinner & cake',(A,K)=>(A+K)*2+20,'pieces'],
      ['Bulk napkins (1 SKU)','Costco or IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
@@ -955,7 +955,7 @@ function qtyGroups(){
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]:S.dishMode==='hybrid'?[
-     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
+     ['Tablecloths (dúkar)','LOCKED IN · covered by Auntie Priscilla',null,'Locked in'],
      ['Dinner plates, cutlery & glasses','ÍR included set for everyone (+ 2-min commercial dishwasher)',null,'Included'],
      ['All-purpose plates (1 bulk SKU)','1 per guest + 15 spare for cake & seconds',(A,K)=>A+K+15,'plates'],
      ['Bulk forks (1 box)','Costco bulk box for cake',(A,K)=>A+K+15,'forks'],
@@ -964,8 +964,8 @@ function qtyGroups(){
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]:[
-     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
-     ['Dinner & cake plates, cutlery, glasses','100% ÍR included dishware · family crew runs 2-min commercial dishwasher',null,'Included (0 kr)'],
+     ['Tablecloths (dúkar)','LOCKED IN · covered by Auntie Priscilla',null,'Locked in'],
+     ['Plates, cutlery, glasses & extra chairs','LOCKED IN · ÍR dishware + extra plates & chairs covered · family crew runs 2-min dishwasher',null,'Locked in (0 kr)'],
      ['Bulk napkins (1 SKU)','Costco Duni 3-ply 250-ct = 999 kr (beats IKEA!)',(A,K)=>(A+K)*3,'napkins'],
      ['Dish soap, sponges & dish towels','For pre-rinsing / dishwasher shifts',()=>1,'set'],
      ['Heavy-duty tin foil & trash bags','Costco Kirkland 200m foil = 3,399 kr (or 2 small Bónus rolls ~1,000 kr)',()=>1,'set'],
