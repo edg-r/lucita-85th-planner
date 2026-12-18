@@ -415,7 +415,8 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
     <div class="view-head">
       <div><h2>Quantities &amp; budget</h2><p id="qty-lead">Scaled from the headcount strip.</p></div>
       <div class="filters" id="dish-toggle" role="group" aria-label="Dishwashing mode">
-        <button class="fbtn" data-dish="hybrid">Hybrid (ÍR dinnerware + disposable cake)</button>
+        <button class="fbtn" data-dish="real">ÍR Real Dishes (0 kr · family crew)</button>
+        <button class="fbtn" data-dish="hybrid">Hybrid (ÍR dinner + disposable cake)</button>
         <button class="fbtn" data-dish="zerodish">Zero-dish (100% disposable)</button>
       </div>
     </div>
@@ -435,7 +436,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v12';
+const KEY='lucita85-production-board-v13';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -524,7 +525,7 @@ const TABLE_GEO=[
 ];
 function seed(){
   return {
-    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'hybrid', notes:'',
+    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', notes:'',
     hc:{adults:64,kids:16,elderly:6},
     tables:{
       head:{name:'Lucita & immediate family',seats:10,note:'Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen, a little back from the speakers.'},
@@ -552,16 +553,16 @@ function seed(){
     ],
     budget:[
       {id:'b1',item:'Veislusalur ÍR rental (2nd floor, whole-day setup · covered by Auntie Priscilla)',est:0,act:0},
-      {id:'b2',item:'Catering: Pork steak, lamb, sides, warming & serving (3,000 kr × 100 min)',est:300000,act:''},
-      {id:'b3',item:'Main & family cakes (covered by cake makers · candles only)',est:1000,act:''},
-      {id:'b4',item:'Drinks/alcohol (parked for now · Toast + BYOB or family sponsors)',est:15000,act:''},
-      {id:'b5',item:'Non-alcoholic drinks, coffee, tea, ice (Costco/Bónus)',est:18000,act:''},
+      {id:'b2',item:'Catering: Pork steak, lamb, sides, warming & serving (3,000 kr × 100 min — negotiate to ~265k)',est:300000,act:''},
+      {id:'b3',item:'Main & family cakes (covered by cake makers · candles from home)',est:0,act:0},
+      {id:'b4',item:'Alcohol (parked for now · BYOB / family sponsors TBD)',est:0,act:''},
+      {id:'b5',item:'Sodas, coffee, tea, ice (buying at least soda; tap water in ÍR pitchers)',est:12000,act:''},
       {id:'b6',item:'Tablecloths (provided by Auntie Priscilla & Nanet)',est:0,act:0},
-      {id:'b7',item:'Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack',est:4500,act:''},
-      {id:'b8',item:'Tin foil (wrap leftovers on remaining plates), trash bags, guestbook',est:4000,act:''},
+      {id:'b7',item:'ÍR real dishes, cutlery & glasses (100% venue dishware + family dishwasher crew)',est:0,act:0},
+      {id:'b8',item:'Supplies (part of $200 USD / ~25.5k cap): IKEA napkins, tin foil, trash bags, guestbook',est:4500,act:''},
       {id:'b9',item:'Decor (provided by Auntie Priscilla)',est:0,act:0},
-      {id:'b10',item:'String Map Pin station (map print, foam board, pins, 2-color yarn)',est:6000,act:''},
-      {id:'b11',item:'DIY photo timeline prints (guest-contributed photos)',est:5000,act:''},
+      {id:'b10',item:'String Map Pin station (part of $200 USD cap: reuse board/map, pins, 2-color yarn)',est:5000,act:''},
+      {id:'b11',item:'DIY photo timeline prints (part of $200 USD cap: guests bring photos + small print run)',est:5000,act:''},
       {id:'b12',item:'Karaoke (provided by Auntie Priscilla)',est:0,act:0}
     ]
   };
@@ -926,7 +927,7 @@ function qtyGroups(){
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
-   {title:'Venue supplies & disposables (One-Man-Show)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 1 bulk plate SKU (dinner + cake), 1 bulk cutlery box, 1 bulk napkin pack. Buy Mon Dec 28.':'Hybrid mode: ÍR real dinnerware (+ 2-min dishwasher); 1 bulk plate SKU + bulk forks for cake. Buy Mon Dec 28.',rows:S.dishMode==='zerodish'?[
+   {title:'Venue supplies & dishware (Labor-Powered)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 1 bulk plate SKU (dinner + cake), 1 bulk cutlery box, 1 bulk napkin pack. Buy Mon Dec 28.':S.dishMode==='hybrid'?'Hybrid mode: ÍR real dinnerware (+ 2-min dishwasher); 1 bulk plate SKU + bulk forks for cake. Buy Mon Dec 28.':'ÍR Real Dishes mode (0 kr): 100% ÍR plates, cutlery & glasses with family crew running the 2-min commercial dishwasher.',rows:S.dishMode==='zerodish'?[
      ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
      ['All-purpose plates (1 bulk SKU)','Dinner + cake on the same plate (~2 per guest + 20 spare)',(A,K)=>(A+K)*2+20,'plates'],
      ['Bulk cutlery (1 combo box)','Costco 300-ct box · same forks/knives for dinner & cake',(A,K)=>(A+K)*2+20,'pieces'],
@@ -934,7 +935,7 @@ function qtyGroups(){
      ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
-   ]:[
+   ]:S.dishMode==='hybrid'?[
      ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
      ['Dinner plates, cutlery & glasses','ÍR included set for everyone (+ 2-min commercial dishwasher)',null,'Included'],
      ['All-purpose plates (1 bulk SKU)','1 per guest + 15 spare for cake & seconds',(A,K)=>A+K+15,'plates'],
@@ -943,13 +944,21 @@ function qtyGroups(){
      ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
+   ]:[
+     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
+     ['Dinner & cake plates, cutlery, glasses','100% ÍR included dishware · family crew runs 2-min commercial dishwasher',null,'Included (0 kr)'],
+     ['Bulk napkins (1 SKU)','IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
+     ['Dish soap, sponges & dish towels','For pre-rinsing / dishwasher shifts',()=>1,'set'],
+     ['Heavy-duty trash bags & tin foil','Wrap any leftovers on remaining plates + 1:00 AM teardown',()=>1,'set'],
+     ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
+     ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]}
   ];
 }
 function renderQty(){
   const A=+S.hc.adults||0,K=+S.hc.kids||0,T=A+K;
   const lo=T?Math.max(0,T-10)/T:0,hi=T?(T+10)/T:0;
-  document.querySelectorAll('[data-dish]').forEach(b=>b.classList.toggle('active',b.dataset.dish===(S.dishMode||'hybrid')));
+  document.querySelectorAll('[data-dish]').forEach(b=>b.classList.toggle('active',b.dataset.dish===(S.dishMode||'real')));
   $('#qty-lead').textContent=`Scaled from ${A} adults and ${K} kids (${T} guests). Range shows ${Math.max(0,T-10)} to ${T+10}.`;
   const val=(f,a,k,dec)=>{const v=f(a,k);return dec?(Math.ceil(v*10)/10).toFixed(1):fmt(Math.ceil(v-1e-9));};
   const rng=(f,a1,k1,a2,k2,dec)=>{const x=val(f,a1,k1,dec),y=val(f,a2,k2,dec);return x===y?x:x+"–"+y;};
@@ -1009,8 +1018,9 @@ document.addEventListener('click',e=>{
     S.dishMode=el.dataset.dish;
     const b7=S.budget.find(b=>b.id==='b7');
     if(b7){
-      if(S.dishMode==='zerodish'){b7.item='Zero-dish bulk disposables: 1 plate SKU (200), 1 cutlery box, 1 napkin pack';b7.est=8500;}
-      else{b7.item='Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack';b7.est=4500;}
+      if(S.dishMode==='zerodish'){b7.item='Zero-dish bulk disposables: 1 plate SKU (200), 1 cutlery box, 1 napkin pack';b7.est=8500;b7.act='';}
+      else if(S.dishMode==='hybrid'){b7.item='Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack';b7.est=4500;b7.act='';}
+      else{b7.item='ÍR real dishes, cutlery & glasses (100% venue dishware + family dishwasher crew)';b7.est=0;b7.act=0;}
     }
     save();renderQty();renderBudget();
   }
