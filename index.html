@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucita 85 production board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Spectral:ital,wght@0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest-deep:#0e2218; --forest:#173324; --forest-2:#1c3b2b;
+  --ivory:#f6f0e4; --parchment:#efe6d5; --parchment-2:#e6dac3;
+  --gold:#c9a45c; --gold-deep:#a8843f; --gold-light:#ead196;
+  --terracotta:#a9574f; --blush:#e9cbc3; --sage:#3f6b52; --sage-soft:#d6e1d6;
+  --ink:#1d2b22; --ink-soft:#4e5c52; --muted:#7b8478;
+  --rule:rgba(23,51,36,.16); --rule-strong:rgba(23,51,36,.32);
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--parchment);
+  background-image:repeating-linear-gradient(0deg,rgba(120,96,50,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,96,50,.03) 0 1px,transparent 1px 4px);
+  color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+@media (max-width:520px){.wrap{padding:0 14px}}
+
+/* ---------- Header ---------- */
+.masthead{
+  background:radial-gradient(ellipse 70% 120% at 30% 0%,#24482f 0%,var(--forest) 45%,var(--forest-deep) 100%);
+  color:var(--ivory);border-bottom:3px double var(--gold-deep);
+}
+.mast-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;padding:26px 0 14px}
+.mast-title{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 72;font-size:clamp(25px,3.6vw,40px);line-height:1.08;margin:0;letter-spacing:-.005em}
+.mast-sub{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(14px,1.6vw,17px);color:#d9ccb2;margin:8px 0 0;max-width:70ch}
+.medallion{
+  width:112px;height:112px;border-radius:50%;flex:none;
+  border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--forest-deep),inset 0 0 0 6px rgba(201,164,92,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(14,34,24,.55)
+}
+.medallion b{font-family:var(--display);font-weight:500;font-size:42px;line-height:1;color:var(--gold-light)}
+.medallion span{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#d9ccb2;line-height:1.2;margin-top:3px}
+.lockbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
+.lock{display:inline-flex;align-items:center;gap:9px;background:var(--terracotta);color:#fff8f0;padding:7px 14px 7px 10px;border-radius:2px;font-weight:600;font-size:13.5px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.lock svg{flex:none}
+.lock-note{font-family:var(--serif);font-style:italic;color:#cbbd9f;font-size:14px}
+
+.route-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:end;padding-bottom:18px}
+@media (max-width:900px){.route-row{grid-template-columns:1fr}.route-row .pct{text-align:left}.route-row .pillar-counts{justify-content:flex-start}}
+.route svg{display:block;width:100%;height:auto;overflow:visible}
+.route-cap{display:flex;justify-content:space-between;font-family:var(--serif);font-style:italic;font-size:13px;color:#cbbd9f;margin-top:2px}
+.pct{font-family:var(--display);font-size:38px;line-height:1;color:var(--gold-light);text-align:right}
+.pct small{display:block;font-family:var(--serif);font-style:italic;font-size:13px;color:#cbbd9f;margin-top:4px}
+.pillar-counts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.pc{border:1px solid rgba(201,164,92,.45);padding:3px 10px;border-radius:20px;font-size:12.5px;color:var(--ivory);white-space:nowrap}
+.pc b{color:var(--gold-light);font-weight:600}
+
+.hc-strip{background:var(--forest-deep);border-top:1px solid rgba(201,164,92,.3);color:var(--ivory)}
+.hc-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-top:12px;padding-bottom:12px}
+.hc-total{display:flex;align-items:baseline;gap:10px}
+.hc-total b{font-family:var(--display);font-size:30px;font-weight:500;color:var(--gold-light);line-height:1}
+.hc-total span{font-family:var(--serif);font-style:italic;color:#cbbd9f;font-size:14px}
+.hc-field{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#d9ccb2}
+.hc-field input{width:62px;background:rgba(246,240,228,.08);border:1px solid rgba(201,164,92,.5);border-radius:2px;color:var(--ivory);padding:5px 6px;text-align:center;font-weight:600}
+.hc-hint{font-family:var(--serif);font-style:italic;font-size:13px;color:#9fae9f;margin-left:auto}
+
+/* ---------- Tabs ---------- */
+.tabs-bar{position:sticky;top:0;z-index:20;background:var(--parchment);border-bottom:1px solid var(--rule-strong);box-shadow:0 6px 14px -12px rgba(14,34,24,.5)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;padding-top:10px}
+.tab{flex:none;background:transparent;border:1px solid transparent;border-bottom:none;padding:8px 11px 9px;cursor:pointer;font-family:var(--serif);font-size:14.5px;color:var(--ink-soft);border-radius:4px 4px 0 0;position:relative;top:1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ivory);border-color:var(--rule-strong);color:var(--forest);font-weight:500}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--gold-deep);border-radius:4px 4px 0 0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:10px 0 0}
+.btn{border:1px solid var(--rule-strong);background:var(--ivory);border-radius:2px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--forest)}
+.btn:hover{border-color:var(--gold-deep);background:#fffaf0}
+.btn.danger{color:var(--terracotta)}
+.btn.solid{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.btn.solid:hover{background:var(--forest-2)}
+
+main{padding:24px 0 60px}
+.view{display:none}
+.view.active{display:block}
+.view-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.view-head h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);margin:0;line-height:1.1;color:var(--forest)}
+.view-head p{font-family:var(--serif);font-style:italic;color:var(--ink-soft);margin:4px 0 0;max-width:68ch}
+
+/* ---------- Canvas board ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule-strong);background:transparent;border-radius:20px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.chip.urgent[aria-pressed="true"]{background:var(--terracotta);border-color:var(--terracotta)}
+.chip .n{opacity:.7;margin-left:4px}
+.board{
+  background-color:#f3ecdd;
+  background-image:radial-gradient(circle,rgba(23,51,36,.2) 1px,transparent 1.3px),linear-gradient(rgba(168,132,63,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,132,63,.07) 1px,transparent 1px);
+  background-size:18px 18px,144px 144px,144px 144px;
+  border:1px solid var(--rule-strong);padding:18px;border-radius:3px;
+  display:grid;grid-template-columns:1fr;gap:22px;position:relative
+}
+.board::after{content:"";position:absolute;inset:6px;border:1px solid rgba(168,132,63,.28);pointer-events:none}
+@media (min-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.pillar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--forest);padding-bottom:6px;margin-bottom:12px}
+.pillar-head h3{font-family:var(--display);font-weight:500;font-size:23px;margin:0;color:var(--forest);line-height:1.1}
+.pillar-head .ps{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:13.5px;display:block;font-weight:400}
+.pillar-head .tally{font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.pillar-cards{columns:2 280px;column-gap:14px}
+.pillar-cards > .card{break-inside:avoid;margin-bottom:14px;display:block}
+@media (min-width:1100px){.pillar-cards{columns:1}}
+.card{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 20px -18px rgba(14,34,24,.45);padding:14px 14px 10px;position:relative}
+.card.has-critical{border-left:3px solid var(--terracotta)}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card h4{font-family:var(--serif);font-weight:500;font-size:17.5px;line-height:1.2;margin:0;color:var(--forest)}
+.card .meter{height:3px;background:var(--parchment-2);margin:9px 0 8px;border-radius:2px;overflow:hidden}
+.card .meter i{display:block;height:100%;background:var(--sage);transition:width .3s}
+.owner{display:inline-flex;align-items:center;gap:4px;background:var(--sage-soft);border-radius:20px;padding:1px 4px 1px 9px;font-size:12px;color:var(--sage);flex:none}
+.owner input{border:none;background:transparent;width:78px;font-size:12px;font-weight:600;color:var(--forest);padding:2px 4px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--rule)}
+.item:first-child{border-top:none}
+.cb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1.5px solid var(--forest);border-radius:2px;margin:2px 0 0;cursor:pointer;background:#fffdf7;display:grid;place-items:center}
+.cb:checked{background:var(--forest);border-color:var(--forest)}
+.cb:checked::after{content:"";width:8px;height:4px;border:2px solid var(--gold-light);border-top:none;border-right:none;transform:rotate(-45deg) translate(1px,-1px)}
+.item label{cursor:pointer;font-size:14px;line-height:1.4}
+.item.done label{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(123,132,120,.6)}
+.item.critical label{font-weight:600;color:var(--terracotta)}
+.item.done.critical label{color:var(--muted);font-weight:500}
+.item-side{display:flex;align-items:center;gap:4px}
+.pill{font-size:11.5px;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid var(--rule-strong);color:var(--ink-soft);background:#fbf7ee}
+.pill.urgent{border-color:var(--terracotta);color:var(--terracotta);background:#f8ebe7}
+.pill.late{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.pill.dayof{border-color:var(--gold-deep);color:var(--gold-deep);background:#f8f0dc}
+.item.done .pill{opacity:.5}
+.x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+.x:hover{color:var(--terracotta)}
+.add-row{display:flex;gap:6px;margin-top:8px}
+.add-row input[type=text]{flex:1;min-width:0;border:1px dashed var(--rule-strong);background:transparent;border-radius:2px;padding:5px 8px;font-size:13px}
+.add-row select{border:1px solid var(--rule);background:#fbf7ee;border-radius:2px;font-size:12.5px;padding:4px}
+.add-row button{border:1px solid var(--forest);background:var(--forest);color:var(--ivory);border-radius:2px;font-size:12.5px;padding:4px 10px;cursor:pointer}
+.empty{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13.5px;padding:6px 0}
+.notes-card{margin-top:22px;background:var(--ivory);border:1px solid var(--rule);padding:14px 16px;border-radius:3px}
+.notes-card h4{font-family:var(--serif);font-weight:500;font-size:17px;margin:0 0 6px;color:var(--forest)}
+.notes-card textarea{width:100%;min-height:96px;border:1px solid var(--rule);background:#fffdf7;border-radius:2px;padding:10px;font-size:14px;line-height:1.5;resize:vertical}
+
+/* ---------- Seating ---------- */
+.seat-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:1100px){.seat-grid{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start}}
+.plan-frame{background:var(--ivory);border:1px solid var(--rule-strong);padding:12px;border-radius:3px}
+.plan-scroll{overflow-x:auto}
+.plan-scroll svg{display:block;width:100%;min-width:640px;height:auto}
+.plan-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+.plan-legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px;border-radius:2px}
+.tbl{cursor:pointer}
+.tbl:hover rect.top,.tbl:focus rect.top{stroke:var(--gold);stroke-width:3}
+.tbl.sel rect.top{stroke:var(--gold);stroke-width:3.5}
+.tbl:focus{outline:none}
+.panel{background:var(--ivory);border:1px solid var(--rule-strong);border-radius:3px;padding:16px}
+.panel h3{font-family:var(--display);font-weight:500;font-size:21px;margin:0 0 2px;color:var(--forest)}
+.panel .lead{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:14px;margin:0 0 12px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tot{border:1px solid var(--rule);padding:8px 10px;background:#fbf7ee;border-radius:2px}
+.tot b{display:block;font-family:var(--display);font-size:26px;font-weight:500;line-height:1.05;color:var(--forest)}
+.tot span{font-size:12px;color:var(--ink-soft)}
+.warn{padding:8px 11px;border-radius:2px;font-size:13.5px;margin-bottom:12px;border:1px solid}
+.warn.bad{background:#f8e7e3;border-color:var(--terracotta);color:#7d332c}
+.warn.ok{background:#e3ece3;border-color:var(--sage);color:#2a4d39}
+.warn.mid{background:#f6efdc;border-color:var(--gold-deep);color:#6e5522}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:3px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--rule-strong);background:#fffdf7;border-radius:2px;padding:7px 9px;font-size:14px}
+.field textarea{min-height:64px;resize:vertical}
+.stepper{display:flex;gap:6px;align-items:center}
+.stepper input{text-align:center;width:72px;flex:none}
+.stepper button{width:34px;height:34px;border:1px solid var(--rule-strong);background:#fbf7ee;border-radius:2px;cursor:pointer;font-size:18px;line-height:1}
+.inspector{border-top:2px solid var(--forest);padding-top:12px;margin-top:4px}
+.inspector .placeholder{font-family:var(--serif);font-style:italic;color:var(--muted)}
+.tlist{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.tlist li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 4px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:13.5px}
+.tlist li:hover,.tlist li.sel{background:#f6eedb}
+.tlist li small{display:block;color:var(--muted);font-size:12px}
+.tlist .seats{font-weight:600;color:var(--forest);white-space:nowrap}
+
+/* ---------- Critical path ---------- */
+.phases{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1240px){.phases{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.phase{background:var(--ivory);border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden}
+.phase-head{padding:14px 14px 12px;background:var(--forest);color:var(--ivory);position:relative}
+.phase.p1 .phase-head{background:linear-gradient(180deg,#8f463f,var(--terracotta))}
+.phase-num{font-family:var(--display);font-size:34px;line-height:.9;color:var(--gold-light);float:right;margin-left:10px}
+.phase-head h3{font-family:var(--serif);font-weight:500;font-size:18px;margin:0;line-height:1.2}
+.phase-head .dates{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#e3d6bb}
+.phase-head .why{font-size:12.5px;color:#d8ccb2;margin:6px 0 0;line-height:1.4}
+.phase-bar{height:4px;background:rgba(255,255,255,.18);margin-top:10px;border-radius:2px;overflow:hidden;clear:both}
+.phase-bar i{display:block;height:100%;background:var(--gold-light)}
+.phase-body{padding:6px 14px 12px}
+.phase .item label small{display:block;font-size:11.5px;color:var(--muted);text-decoration:none}
+.setup{margin-top:10px;border-top:2px solid var(--gold-deep);padding-top:8px}
+.setup h5{font-family:var(--serif);font-weight:500;font-size:14.5px;margin:0 0 4px;color:var(--gold-deep)}
+.setup div{display:grid;grid-template-columns:62px 1fr;gap:6px;font-size:13px;padding:3px 0}
+.setup b{font-weight:600;color:var(--forest)}
+
+/* ---------- Run of show ---------- */
+.ros-grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:1100px){.ros-grid{grid-template-columns:minmax(330px,.9fr) minmax(0,1.3fr);align-items:start}}
+.roster h3,.timeline h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 4px;color:var(--forest)}
+.roster .lead,.timeline .lead{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:14px;margin:0 0 12px}
+.roster-group{margin-bottom:18px}
+.roster-group > h4{font-family:var(--serif);font-weight:500;font-size:16px;margin:0 0 8px;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.rcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media (min-width:1100px){.rcards{grid-template-columns:1fr}}
+.rcard{background:var(--ivory);border:1px solid var(--rule);border-radius:3px;padding:12px;border-left:3px solid var(--sage)}
+.rcard.shout textarea{min-height:84px}
+.rcard.shout{border-left-color:var(--gold-deep);background:linear-gradient(180deg,#fbf5e6,var(--ivory))}
+.rcard.video{border-left-color:var(--terracotta)}
+.rcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.kind{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink-soft)}
+.rcard input.name{width:100%;border:none;border-bottom:1px solid var(--rule-strong);background:transparent;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--forest);padding:2px 0 3px}
+.rcard textarea{width:100%;border:1px solid var(--rule);background:#fffdf7;border-radius:2px;padding:6px 8px;font-size:13px;min-height:52px;resize:vertical;margin-top:8px;line-height:1.4}
+.rmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--ink-soft)}
+.rmeta input{width:52px;border:1px solid var(--rule-strong);background:#fffdf7;border-radius:2px;padding:3px 5px;text-align:center}
+.toggle{border:1px solid var(--rule-strong);border-radius:20px;padding:2px 10px;font-size:12px;cursor:pointer;background:#fbf7ee;color:var(--terracotta);white-space:nowrap}
+.toggle[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.add-shout{border:1px dashed var(--gold-deep);background:transparent;color:var(--gold-deep);padding:10px;border-radius:3px;cursor:pointer;font-size:13.5px;width:100%}
+.chapter{margin-bottom:6px}
+.chapter-head{display:flex;align-items:baseline;gap:12px;padding:12px 0 6px;border-bottom:1px solid var(--rule-strong)}
+.chapter-head .rn{font-family:var(--display);font-size:28px;color:var(--gold-deep);line-height:1;min-width:34px}
+.chapter-head h4{font-family:var(--display);font-weight:500;font-size:19px;margin:0;color:var(--forest)}
+.chapter-head span{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink-soft)}
+.cue{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 0 8px;border-bottom:1px dashed var(--rule);position:relative}
+.cue time{font-family:var(--display);font-size:15px;font-weight:500;color:var(--forest);white-space:nowrap;padding-top:1px}
+.cue .ct{font-weight:600;font-size:14.5px}
+.cue .cd{font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+.cue .tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:10px;margin-left:6px;vertical-align:1px;font-weight:500}
+.tag.speech{background:var(--sage-soft);color:var(--sage)}
+.tag.video{background:#f3dcd7;color:var(--terracotta)}
+.tag.shout{background:#f3e6c6;color:#7a5d24}
+.tag.karaoke,.tag.music{background:var(--forest);color:var(--gold-light)}
+.tag.cake{background:var(--terracotta);color:#fff}
+.tag.pending{background:transparent;border:1px solid var(--terracotta);color:var(--terracotta)}
+.tag.ready{background:transparent;border:1px solid var(--sage);color:var(--sage)}
+.cue.hl{background:linear-gradient(90deg,rgba(201,164,92,.14),transparent 70%)}
+.cue.hl::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;background:var(--gold-deep)}
+.timeline{padding-left:10px}
+
+/* ---------- Quantities ---------- */
+.qty-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:1100px){.qty-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.sheet{background:var(--ivory);border:1px solid var(--rule-strong);border-radius:3px;padding:14px 16px}
+.sheet h3{font-family:var(--display);font-weight:500;font-size:20px;margin:0 0 2px;color:var(--forest)}
+.sheet .lead{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:13.5px;margin:0 0 8px}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-soft);border-bottom:2px solid var(--forest);padding:6px 8px;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.big{font-weight:700;color:var(--forest)}
+td .basis{color:var(--muted);font-size:12px}
+tr.crit td{background:#f8ebe7}
+tr.crit td:first-child{color:var(--terracotta);font-weight:600}
+tr.incl td{color:var(--sage)}
+.budget{margin-top:18px}
+.budget td input{width:100%;min-width:90px;border:1px solid var(--rule);background:#fffdf7;border-radius:2px;padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.budget td input.txt{text-align:left;min-width:170px}
+.budget tfoot td{font-weight:700;border-top:2px solid var(--forest);border-bottom:none;color:var(--forest)}
+.budget-stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.budget-stats .tot{min-width:150px}
+footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:13px;border-top:1px solid var(--rule)}
+
+@media (max-width:640px){
+  .mast-top{grid-template-columns:1fr}
+  .medallion{width:92px;height:92px;position:absolute;right:14px;top:18px}
+  .medallion b{font-size:34px}
+  .mast-top{position:relative;padding-right:100px}
+  .route-row{grid-template-columns:1fr}
+  .pct{text-align:left}.pillar-counts{justify-content:flex-start}
+  .hc-hint{margin-left:0}
+  .totals{grid-template-columns:repeat(3,1fr)}
+  .cue{grid-template-columns:66px 1fr;gap:8px}
+}
+@media (max-width:420px){.mast-top{padding-right:0}.medallion{position:static;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <div>
+        <h1 class="mast-title">Lucita Mendoza · 85th Birthday Production Board</h1>
+        <p class="mast-sub">From the Philippines to Iceland · Wed Dec 30, 2026 · 6:00 PM – 1:00 AM · Veislusalur ÍR, Skógarsel 12</p>
+      </div>
+      <div class="medallion" aria-live="polite"><b id="cd-days">12</b><span id="cd-label">days to<br>Dec 30</span></div>
+    </div>
+    <div class="lockbar">
+      <span class="lock"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Lock caterer, tablecloths &amp; Vínbúðin by Dec 23</span>
+      <span class="lock-note" id="lock-note">Reykjavík shops, bakeries and Vínbúðin close for Christmas, Dec 24–26.</span>
+    </div>
+    <div class="route-row">
+      <div class="route">
+        <svg viewBox="0 0 640 64" role="img" aria-label="Overall progress drawn as the route from Manila to Reykjavík">
+          <path id="route-base" d="M14 52 C 170 -6, 470 -6, 626 40" fill="none" stroke="rgba(234,209,150,.35)" stroke-width="1.6" stroke-dasharray="3 6"/>
+          <path id="route-done" d="M14 52 C 170 -6, 470 -6, 626 40" fill="none" stroke="#ead196" stroke-width="2.4" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .5s"/>
+          <circle cx="14" cy="52" r="5" fill="#a9574f" stroke="#f6f0e4" stroke-width="1.5"/>
+          <circle cx="626" cy="40" r="5" fill="#3f6b52" stroke="#f6f0e4" stroke-width="1.5"/>
+          <g id="route-plane"><circle r="7.5" fill="#0e2218" stroke="#ead196" stroke-width="1.5"/><path d="M-3.5 2.5 L4 0 L-3.5 -2.5 L-2 0 Z" fill="#ead196"/></g>
+        </svg>
+        <div class="route-cap"><span>Manila, 14.6° N</span><span>Reykjavík, 64.1° N</span></div>
+      </div>
+      <div>
+        <div class="pct"><span id="pct">0%</span><small id="pct-sub">0 of 0 tasks done</small></div>
+        <div class="pillar-counts" id="pillar-counts"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hc-strip">
+    <div class="wrap hc-inner">
+      <div class="hc-total"><b id="hc-total">80</b><span id="hc-range">guests · plan for 70–90</span></div>
+      <label class="hc-field">Adults <input type="number" min="0" max="200" id="hc-adults" data-hc="adults"></label>
+      <label class="hc-field">Kids <input type="number" min="0" max="100" id="hc-kids" data-hc="kids"></label>
+      <label class="hc-field">Elderly or limited mobility <input type="number" min="0" max="100" id="hc-elderly" data-hc="elderly"></label>
+      <span class="hc-hint">Changes flow into seating and quantities</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-bar">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap">
+    <nav class="tabs" role="tablist" aria-label="Board views">
+      <button class="tab" role="tab" data-tab="canvas">Canvas board</button>
+      <button class="tab" role="tab" data-tab="seating">Seating &amp; floor plan</button>
+      <button class="tab" role="tab" data-tab="path">Critical path</button>
+      <button class="tab" role="tab" data-tab="show">Run of show</button>
+      <button class="tab" role="tab" data-tab="qty">Quantities &amp; budget</button>
+    </nav>
+    <div class="tools" style="padding-bottom:8px">
+      <button class="btn solid" data-act="share">Copy share link</button>
+      <button class="btn" data-act="export">Export JSON</button>
+      <button class="btn" data-act="import">Import JSON</button>
+      <button class="btn danger" data-act="reset">Reset</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="view" id="view-canvas" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Canvas board</h2><p>Three pillars, every task with a deadline. Terracotta cards hold something the venue does not provide.</p></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="notes-card">
+      <h4>Producer's notes</h4>
+      <textarea id="notes" placeholder="Vendor phone numbers, ÍR key pickup time, who is driving Lucita…"></textarea>
+    </div>
+  </section>
+
+  <section class="view" id="view-seating" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Seating &amp; floor plan</h2><p>Veislusalur ÍR, second floor. Built from the hall's 18 rectangular tables plus its extra buffet tables. Select a table to rename it, change seats or add a note.</p></div>
+    </div>
+    <div class="seat-grid">
+      <div class="plan-frame">
+        <div class="plan-scroll"><svg id="plan" viewBox="0 0 1000 690" role="img" aria-label="Floor plan of Veislusalur ÍR"></svg></div>
+        <div class="plan-legend">
+          <span><i style="background:#173324"></i>Dining table (pair = 2 ÍR tables)</span>
+          <span><i style="background:#a8843f"></i>Head table</span>
+          <span><i style="background:#3f6b52"></i>Kids' corner</span>
+          <span><i style="background:#c9a45c;border-radius:50%"></i>Seat</span>
+          <span><i style="background:#0e2218"></i>Bose speaker (6)</span>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Seats against headcount</h3>
+        <p class="lead">Target follows the headcount strip.</p>
+        <div class="totals">
+          <div class="tot"><b id="st-seated">0</b><span>seated</span></div>
+          <div class="tot"><b id="st-target">80</b><span>target</span></div>
+          <div class="tot"><b id="st-units">18</b><span>of 18 ÍR tables</span></div>
+        </div>
+        <div id="st-warn"></div>
+        <div class="inspector" id="inspector"></div>
+        <ul class="tlist" id="tlist"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-path" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Critical path, Dec 18 to Dec 30</h2><p>Every canvas task, sorted backward from party day. Checking a box here checks it on the board.</p></div>
+    </div>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section class="view" id="view-show" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Run of show and shout-outs</h2><p>Wednesday Dec 30, 3:00 PM crew call through the 1:00 AM curfew. Speech lengths in the roster set the cue times in the timeline.</p></div>
+    </div>
+    <div class="ros-grid">
+      <div class="roster" id="roster"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-qty" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Quantities &amp; budget</h2><p id="qty-lead">Scaled from the headcount strip.</p></div>
+    </div>
+    <div class="qty-grid" id="qty"></div>
+    <div class="sheet budget">
+      <h3>Budget tracker (ISK)</h3>
+      <p class="lead">Starting estimates for Reykjavík prices. Replace them with real quotes as they come in.</p>
+      <div class="budget-stats" id="budget-stats"></div>
+      <div class="tscroll"><table id="budget"></table></div>
+      <div style="margin-top:10px"><button class="btn" data-act="add-budget">Add budget line</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Saved in this browser as you work. Use Export JSON to keep a copy or move the board to another device.</footer>
+
+<script>
+(function(){
+'use strict';
+const KEY='lucita85-production-board-v1';
+
+/* ---------- Seed data ---------- */
+const PILLARS=[
+  {id:'people',name:'People',sub:'Guests, honoree, crew, media'},
+  {id:'venue',name:'Venue & program',sub:'Veislusalur ÍR, Skógarsel 12'},
+  {id:'food',name:'Food & drinks',sub:'Catering, Vínbúðin, cakes'}
+];
+// items: [text, day in December 2026, critical?]
+const CARDS=[
+  {id:'video',pillar:'people',title:"Tribute video & brother's video",owner:'Edgar',items:[
+    ['Send photo and clip request to the family chat',19],
+    ['Photo and clip cutoff',21],
+    ["Collect Edgar's brother's video message",22],
+    ["Audio-check the brother's video and level the sound",25],
+    ['Edit the Philippines to Iceland story in order, with large subtitles',26],
+    ['Export offline MP4 to the laptop, plus a USB backup',27],
+    ['Test both videos live on the Bose PA and ÍR projector',29]]},
+  {id:'rsvp',pillar:'people',title:'RSVP & final headcount (80 ±10)',owner:'Edgar',items:[
+    ['Send RSVP reminder to every family',19],
+    ['Final RSVP cutoff',22],
+    ['Split adults, kids with ages, and elderly or mobility needs',22],
+    ['Send dietary and allergy log to the caterer',23],
+    ['Finalize seating across the 18 ÍR tables',26],
+    ['Print place cards and table numbers',28]]},
+  {id:'crew',pillar:'people',title:'Honoree comfort, crew & shout-outs',owner:'Mom',items:[
+    ['Confirm elevator access and Lucita\'s comfort seat with cushion',22],
+    ['Assign the MC',21],
+    ['Assign the AV & karaoke lead',21],
+    ['Assign the food & bar lead',21],
+    ['Assign the kids lead and photographer',22],
+    ["Confirm Lucita's friend as a speaker",22],
+    ['Lock the Auntie Priscilla shout-out wording',26],
+    ['Lock the cake makers list for their shout-out',27],
+    ['Lucita arrives 5:30 PM, up by elevator',30]]},
+  {id:'music',pillar:'venue',title:'Music & karaoke',owner:'AV lead',items:[
+    ['Confirm Bose 6-speaker hookup and wireless mic with ÍR',22],
+    ['Decide on a second mic or small mixer for duets',23],
+    ['Build 3 offline playlists: Arrival (Manila classics), Dinner, Karaoke & dancing',26],
+    ['Download karaoke tracks as MP4, with a Karafun backup',27],
+    ['Set up the lyrics display through the projector',29]]},
+  {id:'av',pillar:'venue',title:'Projector & AV',owner:'AV lead',items:[
+    ['Confirm the ÍR projector, screen and podium',22],
+    ['Pack HDMI and USB-C adapters plus extension cords',28],
+    ["AV walkthrough: tribute video, brother's video, karaoke lyrics",29],
+    ['Day-of sound check at 3:30 PM',30]]},
+  {id:'decor',pillar:'venue',title:'Decorations: Philippines to Iceland',owner:'Edgar',items:[
+    ['Get tablecloths (dúkar) for all 18 tables + buffet tables. ÍR does not provide them',23,true],
+    ['Order prints for the photo timeline and route map wall',22],
+    ['Heirloom floral centerpieces and warm LED winter lighting',23],
+    ['Welcome sign and memory guestbook table',27],
+    ['Coat and boot drop by the elevator: racks, hangers, mats',28],
+    ['Lay tablecloths and centerpieces from 3:00 PM',30]]},
+  {id:'program',pillar:'venue',title:'Program: the journey arc',owner:'MC',items:[
+    ['Draft the 4-chapter script with the MC',24],
+    ['Build the Philippines roots slides for Chapter I',26],
+    ['Confirm the order of speeches and videos',27],
+    ["Stock the kids' craft and coloring corner",27],
+    ['Print MC cue cards',29]]},
+  {id:'catering',pillar:'food',title:'Catering',owner:'Food lead',items:[
+    ['Lock the caterer at 80 ±10 guests',22],
+    ['Confirm kids are counted, with kid-friendly fallback dishes',22],
+    ['Confirm use of ÍR plates, cutlery, glasses, ovens and warming plate',23],
+    ['Confirm the 4:30 PM delivery window and leftover boxes',23]]},
+  {id:'drinks',pillar:'food',title:'Drinks & alcohol',owner:'Bar lead',items:[
+    ['Buy all alcohol at Vínbúðin before the Christmas closures',23,true],
+    ["Buy non-alcoholic and kids' drinks",28],
+    ['Coffee and tea service for the cake',28],
+    ['Bring ice for the kitchen freezer',30],
+    ['Stock the 2 drink coolers and the bar counter',30]]},
+  {id:'cake',pillar:'food',title:'Birthday cake & homemade cakes',owner:'Mom',items:[
+    ['Confirm each cake maker and what they will bake',21],
+    ['Order the main 85th cake for 85–95 servings',22],
+    ["Reserve shelf space in ÍR's 2 large kitchen fridges",23],
+    ['Set cake drop-off times and allergy labels',27],
+    ['Pack "8" and "5" candles, lighter, cake knife and server',29],
+    ['All cakes into the fridges by 4:00 PM',30]]}
+];
+const TABLE_GEO=[
+  {id:'head',kind:'head',x:340,y:222,w:160,h:32,units:2},
+  {id:'t1',kind:'pod',x:180,y:322,w:140,h:30,units:2},
+  {id:'t2',kind:'pod',x:380,y:322,w:140,h:30,units:2},
+  {id:'t3',kind:'pod',x:580,y:322,w:140,h:30,units:2},
+  {id:'t4',kind:'pod',x:180,y:440,w:140,h:30,units:2},
+  {id:'t5',kind:'pod',x:380,y:440,w:140,h:30,units:2},
+  {id:'t6',kind:'pod',x:580,y:440,w:140,h:30,units:2},
+  {id:'t7',kind:'pod',x:450,y:566,w:70,h:30,units:1},
+  {id:'t8',kind:'pod',x:600,y:566,w:70,h:30,units:1},
+  {id:'kids',kind:'kids',x:170,y:566,w:140,h:30,units:2}
+];
+function seed(){
+  return {
+    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', notes:'',
+    hc:{adults:64,kids:16,elderly:6},
+    tables:{
+      head:{name:'Lucita & immediate family',seats:10,note:'Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen, a little back from the speakers.'},
+      t1:{name:'Table 1',seats:8,note:'Closest pod to the elevator: elderly and mobility guests.'},
+      t2:{name:'Table 2',seats:8,note:"Suggested: Auntie Priscilla's table."},
+      t3:{name:'Table 3',seats:8,note:''},
+      t4:{name:'Table 4',seats:8,note:'Needs easy access: elderly guests.'},
+      t5:{name:'Table 5',seats:8,note:''},
+      t6:{name:'Table 6',seats:8,note:''},
+      t7:{name:'Table 7',seats:6,note:''},
+      t8:{name:'Table 8',seats:6,note:''},
+      kids:{name:"Kids' corner",seats:14,note:'Kids ages 4–11. Kept away from the bar and the balcony door. Coloring and crafts here.'}
+    },
+    shout:[
+      {id:'priscilla',name:'Auntie Priscilla',why:'She brought Lucita to Iceland and encouraged her to stay, and she secured Veislusalur ÍR for tonight. Her thank-you opens The Crossing chapter.',ready:false,fixed:true},
+      {id:'cakes',name:'Our cake makers',why:'Family and friends who baked and brought cakes. Read every name aloud just before the candles.',who:'',ready:false,fixed:true}
+    ],
+    speakers:[
+      {id:'mother',role:"Edgar's mother",kind:'Speech',name:"Edgar's mother",dur:6,ready:false,note:''},
+      {id:'edgar',role:'Edgar',kind:'Speech',name:'Edgar',dur:5,ready:false,note:''},
+      {id:'brother',role:"Edgar's brother",kind:'Video',name:"Edgar's brother",dur:4,ready:false,note:'Collect early, audio-check, export offline, test on the Bose PA and projector.'},
+      {id:'friend',role:"Lucita's friend",kind:'Speech',name:'',dur:5,ready:false,note:''},
+      {id:'tribute',role:'Centerpiece',kind:'Video',name:'Main tribute video',dur:8,ready:false,note:'Philippines to Iceland, in order, large subtitles. Laptop + USB backup.'}
+    ],
+    budget:[
+      {id:'b1',item:'Veislusalur ÍR rental (confirm with Auntie Priscilla)',est:120000,act:''},
+      {id:'b2',item:'Catering, 80 guests',est:520000,act:''},
+      {id:'b3',item:'Main 85th cake',est:45000,act:''},
+      {id:'b4',item:'Vínbúðin: wine, beer, sparkling, spirits',est:180000,act:''},
+      {id:'b5',item:'Soft drinks, water, coffee, tea, ice',est:35000,act:''},
+      {id:'b6',item:'Tablecloths (dúkar), 22 tables',est:40000,act:''},
+      {id:'b7',item:'Flowers and centerpieces',est:50000,act:''},
+      {id:'b8',item:'LED lighting and decorations',est:25000,act:''},
+      {id:'b9',item:'Photo timeline and route map prints',est:30000,act:''},
+      {id:'b10',item:'Karaoke subscription, cables, adapters',est:8000,act:''},
+      {id:'b11',item:"Kids' craft corner",est:10000,act:''},
+      {id:'b12',item:'Napkins, leftover boxes, guestbook',est:12000,act:''}
+    ]
+  };
+}
+
+/* ---------- State ---------- */
+let S=load();
+function load(){
+  const d=seed();
+  try{
+    if(location.hash&&location.hash.startsWith('#state=')){
+      const b64=location.hash.slice(7);
+      const json=decodeURIComponent(escape(atob(b64)));
+      const s=JSON.parse(json);
+      const merged=merge(d,s);
+      try{localStorage.setItem(KEY,JSON.stringify(merged));}catch(e){}
+      return merged;
+    }
+  }catch(e){}
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const s=JSON.parse(raw);return merge(d,s);}
+  }catch(e){}
+  return d;
+}
+function merge(d,s){
+  if(!s||typeof s!=='object')return d;
+  const o=Object.assign({},d,s);
+  o.hc=Object.assign({},d.hc,s.hc||{});
+  o.tables={};
+  for(const k in d.tables)o.tables[k]=Object.assign({},d.tables[k],(s.tables||{})[k]||{});
+  ['shout','speakers','budget'].forEach(k=>{if(!Array.isArray(s[k]))o[k]=d[k];});
+  ['done','owners','custom'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')o[k]={};});
+  return o;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const isk=n=>fmt(n)+' kr';
+const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function todayDay(){
+  const t=new Date();
+  if(t.getFullYear()===2026&&t.getMonth()===11)return t.getDate();
+  return t<new Date(2026,11,1)?0:32;
+}
+function allTasks(){
+  const out=[];
+  CARDS.forEach(c=>{
+    c.items.forEach((it,i)=>out.push({id:c.id+'-'+i,card:c,text:it[0],day:it[1],crit:!!it[2],custom:false}));
+    (S.custom[c.id]||[]).forEach(it=>out.push({id:it.id,card:c,text:it.text,day:it.day,crit:false,custom:true}));
+  });
+  return out;
+}
+function pill(t){
+  const td=todayDay(),done=!!S.done[t.id];
+  let cls='pill';
+  if(!done&&t.day<td)cls+=' late';
+  else if(t.day<=23)cls+=' urgent';
+  else if(t.day===30)cls+=' dayof';
+  return `<span class="${cls}">${t.day===30?'Party day':'Dec '+t.day}</span>`;
+}
+function itemHTML(t,showCard){
+  const done=!!S.done[t.id];
+  return `<li class="item${done?' done':''}${t.crit?' critical':''}">
+    <input type="checkbox" class="cb" id="cb-${showCard?'p-':''}${t.id}" data-task="${t.id}" ${done?'checked':''}>
+    <label for="cb-${showCard?'p-':''}${t.id}">${esc(t.text)}${showCard?`<small>${esc(t.card.title)}</small>`:''}</label>
+    <span class="item-side">${pill(t)}${t.custom&&!showCard?`<button class="x" data-del="${t.card.id}|${t.id}" aria-label="Delete item">×</button>`:''}</span>
+  </li>`;
+}
+
+/* ---------- Header ---------- */
+function renderHeader(){
+  const tasks=allTasks(),done=tasks.filter(t=>S.done[t.id]).length;
+  const pct=tasks.length?Math.round(done/tasks.length*100):0;
+  $('#pct').textContent=pct+'%';
+  $('#pct-sub').textContent=`${done} of ${tasks.length} tasks done`;
+  $('#route-done').setAttribute('stroke-dasharray',`${pct} 100`);
+  const base=$('#route-base');
+  try{const L=base.getTotalLength();const p=base.getPointAtLength(L*pct/100);$('#route-plane').setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);}catch(e){$('#route-plane').setAttribute('transform','translate(14 52)');}
+  $('#pillar-counts').innerHTML=PILLARS.map(p=>{const ts=tasks.filter(t=>t.card.pillar===p.id);const d=ts.filter(t=>S.done[t.id]).length;return `<span class="pc">${esc(p.name)} <b>${d}/${ts.length}</b></span>`;}).join('');
+  const urgentOpen=tasks.filter(t=>t.day<=23&&!S.done[t.id]).length;
+  $('#lock-note').textContent=urgentOpen?`${urgentOpen} pre-Christmas task${urgentOpen>1?'s':''} still open. Shops, bakeries and Vínbúðin close Dec 24–26.`:'Everything that closes for Christmas is locked in.';
+}
+function renderCountdown(){
+  const now=new Date();
+  const a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((Date.UTC(2026,11,30)-a)/864e5);
+  const el=$('#cd-days'),lb=$('#cd-label');
+  if(days>1){el.textContent=days;lb.innerHTML='days to<br>Dec 30';}
+  else if(days===1){el.textContent='1';lb.innerHTML='day to<br>Dec 30';}
+  else if(days===0){el.textContent='Today';el.style.fontSize='26px';lb.innerHTML='party at<br>6:00 PM';}
+  else{el.textContent='85';lb.innerHTML='years<br>celebrated';}
+}
+function renderHC(){
+  const {adults,kids,elderly}=S.hc,T=adults+kids;
+  $('#hc-total').textContent=T;
+  $('#hc-range').textContent=`guests · plan for ${Math.max(0,T-10)}–${T+10}`;
+  ['adults','kids','elderly'].forEach(k=>{const i=$('#hc-'+k);if(document.activeElement!==i)i.value=S.hc[k];});
+}
+
+/* ---------- Canvas ---------- */
+function visible(t){
+  const d=!!S.done[t.id];
+  switch(S.filter){case 'urgent':return t.day<=23&&!d;case 'open':return !d;case 'done':return d;default:return true;}
+}
+function renderFilters(){
+  const ts=allTasks();
+  const n={all:ts.length,urgent:ts.filter(t=>t.day<=23&&!S.done[t.id]).length,open:ts.filter(t=>!S.done[t.id]).length,done:ts.filter(t=>S.done[t.id]).length};
+  const F=[['all','All'],['urgent','Pre-Christmas urgent'],['open','Open'],['done','Done']];
+  $('#filters').innerHTML=F.map(([k,l])=>`<button class="chip${k==='urgent'?' urgent':''}" data-filter="${k}" aria-pressed="${S.filter===k}">${l}<span class="n">${n[k]}</span></button>`).join('');
+}
+const DAY_OPTS=(()=>{let s='';for(let d=18;d<=30;d++)s+=`<option value="${d}"${d===23?' selected':''}>${d===30?'Party day':'Dec '+d}</option>`;return s;})();
+function renderBoard(){
+  const ts=allTasks();
+  $('#board').innerHTML=PILLARS.map(p=>{
+    const cards=CARDS.filter(c=>c.pillar===p.id);
+    const pts=ts.filter(t=>t.card.pillar===p.id);
+    return `<section class="pillar"><div class="pillar-head"><h3>${esc(p.name)}<span class="ps">${esc(p.sub)}</span></h3><span class="tally">${pts.filter(t=>S.done[t.id]).length} of ${pts.length}</span></div>
+    <div class="pillar-cards">${cards.map(c=>{
+      const ct=ts.filter(t=>t.card.id===c.id).sort((a,b)=>a.day-b.day);
+      const vis=ct.filter(visible);
+      const d=ct.filter(t=>S.done[t.id]).length;
+      const crit=ct.some(t=>t.crit&&!S.done[t.id]);
+      return `<article class="card${crit?' has-critical':''}">
+        <div class="card-top"><h4>${esc(c.title)}</h4>
+        <label class="owner" title="Owner">Owner<input data-owner="${c.id}" value="${esc(S.owners[c.id]!=null?S.owners[c.id]:c.owner)}" aria-label="Owner for ${esc(c.title)}"></label></div>
+        <div class="meter"><i style="width:${ct.length?d/ct.length*100:0}%"></i></div>
+        <ul class="items">${vis.length?vis.map(t=>itemHTML(t,false)).join(''):`<li class="empty">Nothing here under this filter.</li>`}</ul>
+        <form class="add-row" data-add="${c.id}"><input type="text" placeholder="Add item" aria-label="New item for ${esc(c.title)}"><select aria-label="Due date">${DAY_OPTS}</select><button type="submit">Add</button></form>
+      </article>`;}).join('')}</div></section>`;
+  }).join('');
+}
+
+/* ---------- Seating ---------- */
+function seatPositions(g,n){
+  const pts=[],r=9;
+  const maxSide=Math.max(1,Math.floor(g.w/15));
+  let ends=Math.min(2,Math.max(0,n-2*maxSide));
+  const rest=n-ends,top=Math.ceil(rest/2),bot=rest-top;
+  for(let i=0;i<top;i++)pts.push([g.x+(i+.5)*g.w/top,g.y-r]);
+  for(let i=0;i<bot;i++)pts.push([g.x+(i+.5)*g.w/bot,g.y+g.h+r]);
+  if(ends>0)pts.push([g.x-r,g.y+g.h/2]);
+  if(ends>1)pts.push([g.x+g.w+r,g.y+g.h/2]);
+  return pts;
+}
+function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;}
+function renderPlan(){
+  const F={forest:'#173324',deep:'#0e2218',gold:'#c9a45c',goldD:'#a8843f',ivory:'#f6f0e4',parch:'#efe6d5',sage:'#3f6b52',terra:'#a9574f',ink:'#1d2b22',soft:'#4e5c52'};
+  const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="${o.size||13}" fill="${o.fill||F.soft}" text-anchor="${o.anchor||'middle'}" ${o.weight?`font-weight="${o.weight}"`:''} ${o.italic?'font-style="italic"':''} ${o.rot?`transform="rotate(${o.rot} ${x} ${y})"`:''}>${esc(s)}</text>`;
+  const Ts=(x,y,s,o={})=>T(x,y,s,Object.assign({},o)).replace('DM Sans, Helvetica, Arial, sans-serif','Spectral, Georgia, serif');
+  let h='';
+  h+=`<defs><pattern id="floor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(23,51,36,.06)" stroke-width="1"/></pattern>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(169,87,79,.35)" stroke-width="2"/></pattern></defs>`;
+  // room
+  h+=`<rect x="20" y="20" width="960" height="640" fill="url(#floor)" stroke="${F.forest}" stroke-width="5"/>`;
+  // entry gap on left wall
+  h+=`<rect x="14" y="118" width="12" height="100" fill="${F.ivory}"/>`;
+  // stage zone
+  h+=`<rect x="300" y="42" width="460" height="62" fill="rgba(201,164,92,.10)" stroke="${F.goldD}" stroke-dasharray="5 4"/>`;
+  h+=`<rect x="390" y="24" width="220" height="9" fill="${F.gold}" stroke="${F.goldD}"/>`;
+  h+=Ts(500,60,'Projection screen',{size:15,fill:F.forest,weight:500});
+  h+=T(500,78,'Tribute video early, karaoke lyrics after cake',{size:11.5});
+  h+=`<rect x="314" y="52" width="54" height="34" rx="2" fill="${F.forest}"/>`+T(341,74,'Podium',{size:11,fill:F.ivory});
+  h+=`<rect x="626" y="50" width="122" height="40" rx="2" fill="${F.deep}"/>`+T(687,67,'Music & karaoke',{size:11.5,fill:F.gold,weight:600})+T(687,82,'laptop · mics · PA in',{size:10.5,fill:F.parch});
+  // dance floor
+  h+=`<rect x="300" y="112" width="460" height="86" fill="rgba(63,107,82,.07)" stroke="${F.sage}" stroke-dasharray="2 5" stroke-width="1.5"/>`;
+  h+=Ts(530,161,'Open floor: karaoke & dancing',{size:15,fill:F.sage,italic:true});
+  // speakers
+  [[250,30],[750,30],[24,270],[24,608],[966,470],[966,608]].forEach(([x,y])=>{h+=`<rect x="${x}" y="${y}" width="12" height="16" rx="2" fill="${F.deep}" stroke="${F.gold}" stroke-width="1"/>`;});
+  h+=T(256,62,'Bose',{size:10});h+=T(756,62,'Bose',{size:10});
+  // entry: elevator, stairs, coat drop
+  h+=`<rect x="28" y="124" width="70" height="40" fill="${F.sage}" rx="2"/>`+T(63,148,'Elevator',{size:12,fill:'#fff',weight:600});
+  h+=`<rect x="28" y="170" width="70" height="40" fill="none" stroke="${F.sage}" stroke-width="1.5"/>`;
+  for(let i=0;i<6;i++)h+=`<line x1="${32+i*11}" y1="172" x2="${32+i*11}" y2="208" stroke="${F.sage}" stroke-width="1"/>`;
+  h+=T(63,226,'Stairs & entry',{size:11});
+  h+=`<path d="M104 167 h36" stroke="${F.sage}" stroke-width="2"/><path d="M134 161 l8 6 -8 6" fill="none" stroke="${F.sage}" stroke-width="2"/>`;
+  h+=`<rect x="28" y="236" width="118" height="36" fill="${F.parch}" stroke="${F.goldD}" rx="2"/>`+T(87,252,'Coat & boot drop',{size:11.5,fill:F.ink,weight:600})+T(87,266,'racks · mats',{size:10});
+  // photo timeline wall
+  h+=`<rect x="24" y="292" width="10" height="300" fill="${F.terra}"/>`;
+  h+=Ts(56,442,'Philippines → Iceland photo timeline',{size:14,fill:F.terra,italic:true,rot:-90});
+  // kitchen + bar
+  h+=`<rect x="864" y="110" width="114" height="330" fill="rgba(23,51,36,.08)" stroke="${F.forest}" stroke-width="2"/>`;
+  h+=Ts(921,140,'Receiving',{size:15,fill:F.forest,weight:500})+Ts(921,158,'kitchen',{size:15,fill:F.forest,weight:500});
+  [['2 large fridges',192,'cakes'],['2 drink coolers',246,'drinks'],['Freezer',300,'ice'],['2 ovens · warming',348,'plate · dishwasher']].forEach(([a,y,b])=>{h+=`<rect x="878" y="${y-18}" width="86" height="40" fill="${F.ivory}" stroke="rgba(23,51,36,.3)" rx="2"/>`+T(921,y-1,a,{size:10.5,fill:F.ink,weight:600})+T(921,y+13,b,{size:10});});
+  h+=`<rect x="846" y="150" width="14" height="250" fill="${F.goldD}"/>`;
+  h+=T(838,275,'Bar counter, open to hall',{size:11.5,fill:F.goldD,weight:600,rot:-90});
+  // buffet & cake
+  h+=`<rect x="770" y="150" width="36" height="170" fill="${F.ivory}" stroke="${F.goldD}" stroke-width="1.5"/>`+T(788,235,'Buffet tables',{size:12,fill:F.ink,weight:600,rot:-90});
+  h+=`<rect x="770" y="336" width="36" height="84" fill="#f3dcd7" stroke="${F.terra}" stroke-width="1.5"/>`+T(788,378,'Cake display',{size:11,fill:F.terra,weight:600,rot:-90});
+  // kids zone & balcony
+  h+=`<rect x="150" y="540" width="180" height="84" fill="rgba(63,107,82,.08)" stroke="${F.sage}" stroke-dasharray="4 4"/>`;
+  h+=Ts(240,534,"Kids' corner: crafts & coloring",{size:12.5,fill:F.sage,italic:true});
+  h+=`<rect x="790" y="654" width="120" height="12" fill="${F.ivory}" stroke="${F.goldD}"/><path d="M790 654 a40 40 0 0 1 40 -40" fill="none" stroke="${F.goldD}" stroke-dasharray="3 3"/>`;
+  h+=Ts(850,636,'Balcony door',{size:13,fill:F.goldD,weight:500})+T(850,650,'ÍR sports field',{size:10.5});
+  // tables
+  TABLE_GEO.forEach(g=>{
+    const t=S.tables[g.id];
+    const fill=g.kind==='head'?F.goldD:g.kind==='kids'?F.sage:F.forest;
+    const seats=seatPositions(g,Math.max(0,Math.min(24,+t.seats||0)));
+    let s=`<g class="tbl${S.sel===g.id?' sel':''}" data-table="${g.id}" tabindex="0" role="button" aria-label="${esc(t.name)}, ${t.seats} seats">`;
+    seats.forEach(([x,y])=>{s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${F.gold}" stroke="${F.ivory}" stroke-width="1.5"/>`;});
+    s+=`<rect class="top" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="2" fill="${fill}" stroke="${F.ivory}" stroke-width="1"/>`;
+    if(g.units===2)s+=`<line x1="${g.x+g.w/2}" y1="${g.y+3}" x2="${g.x+g.w/2}" y2="${g.y+g.h-3}" stroke="rgba(246,240,228,.25)"/>`;
+    s+=T(g.x+g.w/2,g.y+g.h/2+4.5,trunc(t.name,g.w>100?20:9),{size:g.w>100?12:11,fill:F.ivory,weight:600});
+    s+='</g>';
+    h+=s;
+  });
+  // seat counts beside pods
+  TABLE_GEO.forEach(g=>{h+=T(g.x+g.w/2,g.y+g.h+34,(S.tables[g.id].seats||0)+' seats',{size:10.5,fill:F.soft});});
+  h+=Ts(500,684,'Veislusalur ÍR · Skógarsel 12 · second floor · drawn for planning, not to scale',{size:12,italic:true,fill:F.soft});
+  $('#plan').innerHTML=h;
+}
+function seatStats(){
+  const seated=TABLE_GEO.reduce((a,g)=>a+(+S.tables[g.id].seats||0),0);
+  const units=TABLE_GEO.reduce((a,g)=>a+g.units,0);
+  return {seated,units,target:S.hc.adults+S.hc.kids};
+}
+function renderSeatTotals(){
+  const {seated,units,target}=seatStats();
+  $('#st-seated').textContent=seated;$('#st-target').textContent=target;$('#st-units').textContent=units;
+  let w;
+  if(seated>Math.max(90,target+10))w=`<div class="warn bad">Over capacity: ${seated} seats is above ${Math.max(90,target+10)}. ÍR seats about 80 comfortably with buffet, dance floor and performers. Trim seats or the guest list.</div>`;
+  else if(seated<target)w=`<div class="warn bad">Short ${target-seated} seat${target-seated>1?'s':''} for ${target} guests. Add seats to a pod or open a buffet table.</div>`;
+  else if(seated>target+10)w=`<div class="warn mid">${seated-target} spare seats. Fine, but the room will feel emptier.</div>`;
+  else w=`<div class="warn ok">${seated} seats for ${target} guests, leaving ${seated-target} spare. ${S.hc.elderly} elderly or mobility guests: seat them at the head table, Table 1 and Table 4, nearest the elevator.</div>`;
+  $('#st-warn').innerHTML=w;
+}
+function renderInspector(){
+  const g=TABLE_GEO.find(x=>x.id===S.sel);
+  if(!g){$('#inspector').innerHTML='<p class="placeholder">Select a table on the plan or in the list below.</p>';return;}
+  const t=S.tables[g.id];
+  $('#inspector').innerHTML=`
+   <label class="field"><span>Table or family group</span><input data-tfield="name" value="${esc(t.name)}"></label>
+   <div class="field"><span>Seats (${g.units===1?'one ÍR table':g.units+' ÍR tables joined'})</span>
+     <div class="stepper"><button type="button" data-seat="-1" aria-label="One seat fewer">−</button><input type="number" min="0" max="24" data-tfield="seats" value="${esc(t.seats)}" aria-label="Seats"><button type="button" data-seat="1" aria-label="One more seat">+</button></div></div>
+   <label class="field"><span>Note</span><textarea data-tfield="note" placeholder="Needs wheelchair access, kids ages 4–11…">${esc(t.note)}</textarea></label>`;
+}
+function renderTList(){
+  $('#tlist').innerHTML=TABLE_GEO.map(g=>{const t=S.tables[g.id];return `<li data-table="${g.id}" class="${S.sel===g.id?'sel':''}"><div>${esc(t.name)}${t.note?`<small>${esc(trunc(t.note,70))}</small>`:''}</div><span class="seats">${t.seats||0}</span></li>`;}).join('');
+}
+
+/* ---------- Critical path ---------- */
+const PHASES=[
+  {n:1,title:'Lock before Christmas',dates:'Dec 18–23',from:0,to:23,why:'Reykjavík caterers, bakeries, print shops and Vínbúðin close Dec 24–26. Anything bought or booked happens now.'},
+  {n:2,title:'Holiday prep & media',dates:'Dec 24–26',from:24,to:26,why:'Quiet days for desk work: video edit, brother\'s video check, speeches, playlists, seating.'},
+  {n:3,title:'Final confirmations & pickups',dates:'Dec 27–29',from:27,to:29,why:'Tablecloths, drinks and groceries, cake maker logistics, AV walkthrough at ÍR.'},
+  {n:4,title:'Party day setup',dates:'Wed Dec 30, 2:00–6:00 PM',from:30,to:31,why:'Crew call, room dressing, sound check, Lucita settled before doors.'}
+];
+const SETUP=[
+  ['2:00 PM','Collect ÍR keys. Unload decorations, tablecloths, AV bag.'],
+  ['3:00 PM','Tablecloths on all 18 tables and buffet tables. Centerpieces and LED lights.'],
+  ['3:30 PM','Sound check: both videos, karaoke lyrics, wireless mic.'],
+  ['4:00 PM','Cakes into the fridges, drinks into the coolers, ice in.'],
+  ['4:30 PM','Caterer arrives. Warming plate on.'],
+  ['5:15 PM','Arrival playlist on. Signage, guestbook, coat drop ready.'],
+  ['5:30 PM','Lucita arrives by elevator and takes her seat.'],
+  ['6:00 PM','Doors open.']
+];
+function renderPath(){
+  const ts=allTasks();
+  $('#phases').innerHTML=PHASES.map(p=>{
+    const list=ts.filter(t=>t.day>=p.from&&t.day<=p.to).sort((a,b)=>a.day-b.day||(a.card.pillar>b.card.pillar?1:-1));
+    const d=list.filter(t=>S.done[t.id]).length;
+    return `<section class="phase p${p.n}"><div class="phase-head"><span class="phase-num">${p.n}</span><h3>${esc(p.title)}</h3><div class="dates">${esc(p.dates)} · ${d} of ${list.length} done</div><p class="why">${esc(p.why)}</p><div class="phase-bar"><i style="width:${list.length?d/list.length*100:0}%"></i></div></div>
+    <div class="phase-body"><ul class="items">${list.map(t=>itemHTML(t,true)).join('')||'<li class="empty">No tasks in this window.</li>'}</ul>
+    ${p.n===4?`<div class="setup"><h5>Setup clock</h5>${SETUP.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}</div></section>`;
+  }).join('');
+}
+
+/* ---------- Run of show ---------- */
+function spName(s){return s.name&&s.name.trim()?s.name.trim():(s.id==='friend'?"Lucita's friend (name to confirm)":s.role);}
+function renderRoster(){
+  const sh=S.shout.map(s=>`<div class="rcard shout"><div class="rcard-top"><span class="kind">Shout-out</span>
+     <span style="display:flex;gap:6px;align-items:center"><button class="toggle" data-ready="shout|${s.id}" aria-pressed="${!!s.ready}">${s.ready?'Ready':'Pending'}</button>${s.fixed?'':`<button class="x" data-delshout="${s.id}" aria-label="Remove shout-out">×</button>`}</span></div>
+     <input class="name" data-sfield="shout|${s.id}|name" value="${esc(s.name)}" aria-label="Shout-out to">
+     <textarea data-sfield="shout|${s.id}|why" aria-label="What to thank them for">${esc(s.why)}</textarea>
+     ${s.id==='cakes'?`<textarea data-sfield="shout|cakes|who" placeholder="Cake makers' names and their cakes, one per line" aria-label="Cake makers">${esc(s.who||'')}</textarea>`:''}
+   </div>`).join('');
+  const sp=S.speakers.map(s=>`<div class="rcard ${s.kind==='Video'?'video':''}"><div class="rcard-top"><span class="kind">${esc(s.kind)} · ${esc(s.role)}</span>
+     <button class="toggle" data-ready="speakers|${s.id}" aria-pressed="${!!s.ready}">${s.ready?'Ready':'Pending'}</button></div>
+     <input class="name" data-sfield="speakers|${s.id}|name" value="${esc(s.name)}" placeholder="${s.id==='friend'?"Friend's name":'Speaker'}" aria-label="${esc(s.role)} name">
+     <div class="rmeta"><label>Target length <input type="number" min="1" max="30" data-sfield="speakers|${s.id}|dur" value="${esc(s.dur)}"> min</label></div>
+     <textarea data-sfield="speakers|${s.id}|note" placeholder="Notes: file location, mic, who cues it" aria-label="Notes">${esc(s.note)}</textarea>
+   </div>`).join('');
+  const total=S.speakers.reduce((a,s)=>a+(+s.dur||0),0);
+  $('#roster').innerHTML=`<h3>Speeches & shout-outs</h3><p class="lead">${S.speakers.filter(s=>s.ready).length + S.shout.filter(s=>s.ready).length} of ${S.speakers.length+S.shout.length} ready · speeches and videos run ${total} min</p>
+   <div class="roster-group"><h4>Gratitude</h4><div class="rcards">${sh}</div><div style="margin-top:10px"><button class="add-shout" data-act="add-shout">Add shout-out</button></div></div>
+   <div class="roster-group"><h4>Speeches & videos, in running order</h4><div class="rcards">${sp}</div></div>`;
+}
+function hm(m){m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(mi).padStart(2,'0')} ${ap}`;}
+function buildShow(){
+  const R=[],add=(m,ch,kind,title,detail,hl,ready)=>R.push({m,ch,kind,title,detail,hl,ready});
+  const sp=id=>S.speakers.find(s=>s.id===id)||{name:id,dur:5,kind:'Speech',role:id};
+  const shout=id=>S.shout.find(s=>s.id===id)||{name:id,why:''};
+  add(900,0,'ops','Crew call','Tablecloths on all 18 tables and the buffet tables. Centerpieces, LED lighting, coat and boot drop by the elevator.');
+  add(930,0,'music','AV and sound check',"Tribute video, brother's video and karaoke lyrics through the projector and Bose PA. Wireless mic batteries.");
+  add(960,0,'ops','Cakes and drinks in','Cakes into the 2 large fridges with allergy labels. Drinks into the 2 coolers, ice into the freezer.');
+  add(990,0,'ops','Caterer delivery','Food to the ovens and warming plate. Buffet tables dressed. ÍR plates, cutlery and glasses out.');
+  add(1035,0,'music','Arrival playlist on','Manila warm classics. Welcome sign, guestbook and photo timeline ready.');
+  add(1050,0,'ops','Lucita arrives','Up by elevator, settled in her comfort seat at the head table before guests arrive.',true);
+  add(1080,1,'music','Doors open','Guests leave coats and boots, sign the memory guestbook and walk the photo timeline.');
+  add(1110,1,'ops','MC welcome and blessing','The MC opens the journey where Lucita began, in the Philippines.');
+  add(1120,1,'av','Philippines roots slideshow','Early photos on the screen, about 5 minutes.');
+  const pr=shout('priscilla');
+  add(1130,2,'shout','Shout-out: '+pr.name,pr.why,true,pr.ready);
+  add(1140,2,'food','Dinner served','Buffet opens. Head table and elders served first. Dinner playlist low.');
+  let m=1200;
+  ['mother','edgar','brother','friend','tribute'].forEach(id=>{const s=sp(id);add(m,3,s.kind==='Video'?'video':'speech',`${s.kind}: ${spName(s)}`,`${s.role} · ${+s.dur||0} min${s.kind==='Video'?' · plays from laptop, USB backup ready':' · wireless mic at podium'}`,true,s.ready);m+=(+s.dur||0)+2;});
+  const ck=shout('cakes');
+  const names=(ck.who||'').split(/\n|,/).map(x=>x.trim()).filter(Boolean);
+  add(m,4,'shout','Shout-out: '+ck.name,names.length?'Thank you to '+names.join(', ')+'.':ck.why,true,ck.ready);m+=4;
+  add(m,4,'cake','85th cake and Maligayang Bati','Lights down, "8" and "5" candles lit, everyone sings. Photographer at the head table.',true);m+=15;
+  add(m,4,'food','Coffee, tea and cake service','Main cake plus every family-made cake, labeled for allergies.');m+=15;
+  const extra=S.shout.filter(s=>!s.fixed);
+  extra.forEach(s=>{add(m,4,'shout','Shout-out: '+(s.name||'Helper'),s.why,true,s.ready);m+=2;});
+  if(extra.length)m+=3;
+  add(m,4,'karaoke','Karaoke opens','Screen switches from the tribute video to lyrics. Lucita picks the first song.',true);
+  add(Math.max(m+60,1350),4,'music','Open floor dancing','Karaoke & dancing playlist. Duets on the second mic.');
+  add(1455,4,'ops','Last song and thank-yous','The MC thanks ÍR, the crew and the cake makers. Group photo with Lucita.');
+  add(1470,4,'ops','Teardown','Leftovers boxed, dishes through the commercial dishwasher, tablecloths packed, balcony door locked.');
+  add(1500,4,'ops','Venue curfew','Hall cleared and locked by 1:00 AM.');
+  return R;
+}
+const CHAPTERS=[
+  {rn:'',title:'Before doors',sub:'Crew call and setup'},
+  {rn:'I',title:'Philippines roots',sub:'Arrival and welcome'},
+  {rn:'II',title:'The crossing',sub:'How Lucita came to Iceland'},
+  {rn:'III',title:'Speeches & videos',sub:'Family and friends speak'},
+  {rn:'IV',title:'Cake & karaoke',sub:'Gratitude, candles, the open floor'}
+];
+function renderTimeline(){
+  const R=buildShow();
+  const tagLabel={speech:'Speech',video:'Video',shout:'Shout-out',karaoke:'Karaoke',music:'Music',cake:'Cake'};
+  $('#timeline').innerHTML=`<h3>Minute by minute</h3><p class="lead">3:00 PM to the 1:00 AM curfew. Cue times in chapters III and IV move with speech lengths.</p>`+
+  CHAPTERS.map((c,i)=>{const rows=R.filter(r=>r.ch===i);return `<div class="chapter"><div class="chapter-head"><span class="rn">${c.rn||'·'}</span><div><h4>${esc(c.title)}</h4><span>${esc(c.sub)}</span></div></div>
+   ${rows.map(r=>`<div class="cue${r.hl?' hl':''}"><time>${hm(r.m)}</time><div><span class="ct">${esc(r.title)}</span>${tagLabel[r.kind]?`<span class="tag ${r.kind}">${tagLabel[r.kind]}</span>`:''}${r.ready!==undefined?`<span class="tag ${r.ready?'ready':'pending'}">${r.ready?'Ready':'Pending'}</span>`:''}<div class="cd">${esc(r.detail)}</div></div></div>`).join('')}</div>`;}).join('');
+}
+
+/* ---------- Quantities & budget ---------- */
+function qtyGroups(){
+  return [
+   {title:'Catering',lead:'For the caterer order and kitchen plan.',rows:[
+     ['Main buffet portions','1 per adult, ½ per kid',(A,K)=>A+K*.5,'portions'],
+     ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
+     ["Kids' fallback plates",'1 per kid + 2 spare',(A,K)=>K+2,'plates'],
+     ['Leftover boxes','1 per 4 guests',(A,K)=>(A+K)/4,'boxes'],
+     ['Plates, cutlery, glasses','Included in the ÍR rental',null,'Included']]},
+   {title:'Vínbúðin & beverages',lead:'Buy alcohol before Dec 24. Stores close for Christmas.',rows:[
+     ['Red and white wine, 75 cl','1 bottle per 2.5 adults',(A)=>A/2.5,'bottles'],
+     ['Beer, 33 cl','1.5 per adult',(A)=>A*1.5,'cans'],
+     ['Sparkling for the toast','6 glasses per bottle, adults',(A)=>A/6,'bottles'],
+     ['Spirits, 70 cl','1 per 20 adults',(A)=>A/20,'bottles'],
+     ['Sparkling juice for kids','1 bottle per 6 kids, plus non-drinkers',(A,K)=>(K+A*.2)/6,'bottles'],
+     ['Soft drinks and juice','0.5 L per adult, 1 L per kid',(A,K)=>A*.5+K,'L'],
+     ['Water','0.5 L per guest',(A,K)=>(A+K)*.5,'L'],
+     ['Coffee, ground','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
+     ['Tea bags','0.4 per guest',(A,K)=>(A+K)*.4,'bags'],
+     ['Ice','0.5 kg per guest',(A,K)=>(A+K)*.5,'kg']]},
+   {title:'Cake',lead:'Room in the 2 large kitchen fridges.',rows:[
+     ['Total cake servings','1 per guest + 10 spare',(A,K)=>A+K+10,'servings'],
+     ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
+     ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
+     ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
+   {title:'Venue supplies',lead:'What ÍR does and does not provide.',rows:[
+     ['Tablecloths (dúkar)','18 ÍR tables + 4 buffet and cake tables. Not included',()=>22,'cloths',0,true],
+     ['Napkins','3 per guest',(A,K)=>(A+K)*3,'napkins'],
+     ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
+     ['Extension cords and HDMI / USB-C adapters','For the AV table',()=>3,'sets']]}
+  ];
+}
+function renderQty(){
+  const A=+S.hc.adults||0,K=+S.hc.kids||0,T=A+K;
+  const lo=T?Math.max(0,T-10)/T:0,hi=T?(T+10)/T:0;
+  $('#qty-lead').textContent=`Scaled from ${A} adults and ${K} kids (${T} guests). The range column shows ${Math.max(0,T-10)} to ${T+10}.`;
+  const val=(f,a,k,dec)=>{const v=f(a,k);return dec?(Math.ceil(v*10)/10).toFixed(1):fmt(Math.ceil(v-1e-9));};
+  const rng=(f,a1,k1,a2,k2,dec)=>{const x=val(f,a1,k1,dec),y=val(f,a2,k2,dec);return x===y?x:x+"–"+y;};
+  $('#qty').innerHTML=qtyGroups().map(g=>`<div class="sheet"><h3>${esc(g.title)}</h3><p class="lead">${esc(g.lead)}</p><div class="tscroll"><table>
+   <thead><tr><th>Item</th><th class="num">Plan for ${T}</th><th class="num">Range</th></tr></thead><tbody>
+   ${g.rows.map(([item,basis,f,unit,dec,crit])=>f?`<tr class="${crit?'crit':''}"><td>${esc(item)}<div class="basis">${esc(basis)}</div></td><td class="num big">${val(f,A,K,dec)} <span class="basis">${esc(unit)}</span></td><td class="num">${rng(f,A*lo,K*lo,A*hi,K*hi,dec)}</td></tr>`:`<tr class="incl"><td>${esc(item)}<div class="basis">${esc(basis)}</div></td><td class="num big">${esc(unit)}</td><td class="num">–</td></tr>`).join('')}
+   </tbody></table></div></div>`).join('');
+}
+function renderBudget(){
+  $('#budget').innerHTML=`<thead><tr><th>Line item</th><th class="num">Estimate</th><th class="num">Actual</th><th></th></tr></thead><tbody>
+   ${S.budget.map(b=>`<tr><td><input class="txt" data-bfield="${b.id}|item" value="${esc(b.item)}" aria-label="Line item"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|est" value="${esc(b.est)}" aria-label="Estimate"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|act" value="${esc(b.act)}" placeholder="–" aria-label="Actual"></td><td><button class="x" data-delbudget="${b.id}" aria-label="Remove line">×</button></td></tr>`).join('')}
+   </tbody><tfoot><tr><td>Total</td><td class="num" id="bt-est"></td><td class="num" id="bt-act"></td><td></td></tr></tfoot>`;
+  renderBudgetTotals();
+}
+function renderBudgetTotals(){
+  const T=(+S.hc.adults||0)+(+S.hc.kids||0)||1;
+  const est=S.budget.reduce((a,b)=>a+(+b.est||0),0);
+  const act=S.budget.reduce((a,b)=>a+(+b.act||0),0);
+  const actN=S.budget.filter(b=>b.act!==''&&b.act!=null).length;
+  const e=$('#bt-est'),a=$('#bt-act');if(e)e.textContent=isk(est);if(a)a.textContent=actN?isk(act):'–';
+  $('#budget-stats').innerHTML=`<div class="tot"><b>${isk(est)}</b><span>estimated total</span></div>
+   <div class="tot"><b>${isk(est/T)}</b><span>estimated per guest (${T})</span></div>
+   <div class="tot"><b>${actN?isk(act):'–'}</b><span>actual so far, ${actN} of ${S.budget.length} lines</span></div>
+   <div class="tot"><b>${actN?isk(act/T):'–'}</b><span>actual per guest</span></div>`;
+}
+
+/* ---------- Tabs & full render ---------- */
+function setTab(t){
+  S.tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+t));
+}
+function renderTasks(){renderHeader();renderFilters();renderBoard();renderPath();}
+function renderSeating(){renderPlan();renderSeatTotals();renderInspector();renderTList();}
+function renderShow(){renderRoster();renderTimeline();}
+function renderAll(){renderCountdown();renderHC();renderTasks();renderSeating();renderShow();renderQty();renderBudget();$('#notes').value=S.notes||'';const hs=(location.hash||'').slice(1);setTab(['canvas','seating','path','show','qty'].includes(hs)?hs:(S.tab||'canvas'));}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-tab],[data-filter],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
+  if(!el)return;
+  if(el.dataset.tab){setTab(el.dataset.tab);save();window.scrollTo({top:Math.min(window.scrollY,document.querySelector('.tabs-bar').offsetTop),behavior:'smooth'});}
+  else if(el.dataset.filter){S.filter=el.dataset.filter;save();renderFilters();renderBoard();}
+  else if(el.dataset.del){const [cid,id]=el.dataset.del.split('|');S.custom[cid]=(S.custom[cid]||[]).filter(x=>x.id!==id);delete S.done[id];save();renderTasks();}
+  else if(el.dataset.table){S.sel=el.dataset.table;save();renderPlan();renderInspector();renderTList();}
+  else if(el.dataset.seat){const t=S.tables[S.sel];if(!t)return;t.seats=Math.max(0,Math.min(24,(+t.seats||0)+(+el.dataset.seat)));save();renderSeating();}
+  else if(el.dataset.ready){const [coll,id]=el.dataset.ready.split('|');const o=S[coll].find(x=>x.id===id);if(o){o.ready=!o.ready;save();renderShow();}}
+  else if(el.dataset.delshout){S.shout=S.shout.filter(s=>s.id!==el.dataset.delshout);save();renderShow();}
+  else if(el.dataset.delbudget){S.budget=S.budget.filter(b=>b.id!==el.dataset.delbudget);save();renderBudget();}
+  else if(el.dataset.act){
+    const a=el.dataset.act;
+    if(a==='add-shout'){S.shout.push({id:uid(),name:'',why:'',ready:false});save();renderShow();const ins=document.querySelectorAll('#roster .rcard.shout input.name');if(ins.length)ins[ins.length-1].focus();}
+    else if(a==='add-budget'){S.budget.push({id:uid(),item:'New line',est:0,act:''});save();renderBudget();}
+    else if(a==='share'){
+      try{
+        const b64=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+        const url=location.origin+location.pathname+'#state='+b64;
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>{const orig=el.textContent;el.textContent='Link copied!';setTimeout(()=>el.textContent=orig,2000);});}
+        else{prompt('Copy this shareable board link:',url);}
+      }catch(err){alert('Could not create share link. Use Export JSON instead.');}
+    }
+    else if(a==='export'){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='lucita-85-production-board.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+    else if(a==='import'){$('#import-file').click();}
+    else if(a==='reset'){if(confirm('Reset the whole board to its starting state? Checked tasks, seating edits, names and budget numbers will be cleared. Export first if you want a copy.')){S=seed();save();renderAll();}}
+  }
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('g.tbl')){e.preventDefault();S.sel=e.target.dataset.table;save();renderPlan();renderInspector();renderTList();const g=document.querySelector(`g.tbl[data-table="${S.sel}"]`);if(g)g.focus();}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.task){S.done[t.dataset.task]=t.checked;if(!t.checked)delete S.done[t.dataset.task];save();renderTasks();}
+  else if(t.id==='import-file'&&t.files&&t.files[0]){
+    const r=new FileReader();
+    r.onload=()=>{try{const data=JSON.parse(r.result);S=merge(seed(),data);save();renderAll();}catch(err){alert('That file is not a board export. Choose a .json file made with Export JSON.');}t.value='';};
+    r.readAsText(t.files[0]);
+  }
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-add]');if(!f)return;e.preventDefault();
+  const inp=f.querySelector('input[type=text]'),day=+f.querySelector('select').value;
+  const text=inp.value.trim();if(!text){inp.focus();return;}
+  const cid=f.dataset.add;(S.custom[cid]=S.custom[cid]||[]).push({id:uid(),text,day});
+  save();renderTasks();
+  const nf=document.querySelector(`[data-add="${cid}"] input[type=text]`);if(nf)nf.focus();
+});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.hc){S.hc[d.hc]=Math.max(0,parseInt(t.value,10)||0);save();renderHC();renderSeatTotals();renderQty();renderBudgetTotals();}
+  else if(d.owner){S.owners[d.owner]=t.value;save();}
+  else if(d.tfield){const tb=S.tables[S.sel];if(!tb)return;tb[d.tfield]=d.tfield==='seats'?Math.max(0,Math.min(24,parseInt(t.value,10)||0)):t.value;save();renderPlan();renderSeatTotals();renderTList();}
+  else if(d.sfield){const [coll,id,f]=d.sfield.split('|');const o=S[coll].find(x=>x.id===id);if(!o)return;o[f]=f==='dur'?Math.max(0,parseInt(t.value,10)||0):t.value;save();renderTimeline();if(f==='dur'){const lead=document.querySelector('#roster .lead');if(lead){const total=S.speakers.reduce((a,s)=>a+(+s.dur||0),0);lead.textContent=lead.textContent.replace(/run \d+ min/,'run '+total+' min');}}}
+  else if(d.bfield){const [id,f]=d.bfield.split('|');const b=S.budget.find(x=>x.id===id);if(!b)return;b[f]=f==='item'?t.value:(t.value===''?(f==='act'?'':0):+t.value);save();renderBudgetTotals();}
+  else if(t.id==='notes'){S.notes=t.value;save();}
+});
+
+renderAll();
+setInterval(renderCountdown,60000);
+})();
+</script>
+</body>
+</html>
