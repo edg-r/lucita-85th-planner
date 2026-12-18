@@ -414,6 +414,10 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
   <section class="view" id="view-qty" role="tabpanel">
     <div class="view-head">
       <div><h2>Quantities &amp; budget</h2><p id="qty-lead">Scaled from the headcount strip.</p></div>
+      <div class="filters" id="dish-toggle" role="group" aria-label="Dishwashing mode">
+        <button class="fbtn" data-dish="hybrid">Hybrid (ÍR dinnerware + disposable cake/kids)</button>
+        <button class="fbtn" data-dish="zerodish">Zero-dish (100% disposable)</button>
+      </div>
     </div>
     <div class="qty-grid" id="qty"></div>
     <div class="sheet budget">
@@ -431,7 +435,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v4';
+const KEY='lucita85-production-board-v5';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -524,7 +528,7 @@ const TABLE_GEO=[
 ];
 function seed(){
   return {
-    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', notes:'',
+    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'hybrid', notes:'',
     hc:{adults:64,kids:16,elderly:6},
     tables:{
       head:{name:'Lucita & immediate family',seats:10,note:'Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen, a little back from the speakers.'},
@@ -556,7 +560,7 @@ function seed(){
       {id:'b4',item:'Vínbúðin alcohol (TBD Auntie Priscilla · buy Dec 28–29)',est:180000,act:''},
       {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:35000,act:''},
       {id:'b6',item:'Tablecloth roll 100 m @ Allt í köku (covers 22 tables)',est:10315,act:''},
-      {id:'b7',item:'Disposable plates (Krónan), cutlery (Costco), IKEA napkins',est:12000,act:''},
+      {id:'b7',item:"Hybrid disposables: cake plates, forks, kids' cups, IKEA napkins",est:6500,act:''},
       {id:'b8',item:'Leftover boxes, trash bags, foil, guestbook',est:10000,act:''},
       {id:'b9',item:'Flowers & centerpieces (Costco bunches Dec 29)',est:30000,act:''},
       {id:'b10',item:'LED lighting and decorations',est:15000,act:''},
@@ -928,21 +932,34 @@ function qtyGroups(){
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
-   {title:'Venue supplies & disposables (One-Man-Show)',lead:'Buy Mon Dec 28 (latest Tue Dec 29). Tablecloths required by ÍR.',rows:[
+   {title:'Venue supplies & disposables (One-Man-Show)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 100% disposable plates & cutlery (only ÍR glasses to rinse at 1:00 AM). Buy Mon Dec 28.':'Hybrid mode: ÍR real dinner plates & glasses (+ 2-min commercial dishwasher); disposable cake & kids. Buy Mon Dec 28.',rows:S.dishMode==='zerodish'?[
      ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · covers all 22 tables',()=>1,'roll (100 m)',0,true],
-     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · skips midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
-     ['Disposable dinner plates (23 cm, opt.)','Krónan 1,019 kr/50-pk · if going 100% zero-dish',(A,K)=>(A+K+10)/50,'packs (50)'],
-     ['Disposable forks & knives','Check Costco 300-ct first (Krónan 415 kr/12-pk)',(A,K)=>A+K+15,'sets'],
+     ['Disposable dinner plates (23 cm)','Krónan 1,019 kr/50-pk · zero dinner dishes',(A,K)=>(A+K+10)/50,'packs (50)'],
+     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · zero midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
+     ['Disposable forks & knives (full)','Check Costco 300-ct first (Krónan 415 kr/12-pk)',(A,K)=>A+K+15,'sets'],
+     ['Disposable kids\' cups','Prevents broken glass at kids\' corner',(A,K)=>Math.max(1,Math.ceil((K+6)/25)),'packs (25)'],
      ['Napkins (IKEA FANTASTISK)','145–395 kr/50-pk · 3 per guest',(A,K)=>((A+K)*3)/50,'packs (50)'],
      ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
-     ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']]}
+     ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
+   ]:[
+     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['Dinner plates, cutlery & glasses','Using ÍR included set + 2-min commercial dishwasher',null,'Included'],
+     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · skips midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
+     ['Disposable cake forks & kids\' cutlery','Check Costco bulk first (Krónan 415 kr/12-pk)',(A,K)=>A+K+10,'forks'],
+     ['Disposable kids\' cups','Prevents broken glass at kids\' corner',(A,K)=>Math.max(1,Math.ceil((K+6)/25)),'packs (25)'],
+     ['Napkins (IKEA FANTASTISK)','145–395 kr/50-pk · 3 per guest',(A,K)=>((A+K)*3)/50,'packs (50)'],
+     ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
+     ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
+     ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
+   ]}
   ];
 }
 function renderQty(){
   const A=+S.hc.adults||0,K=+S.hc.kids||0,T=A+K;
   const lo=T?Math.max(0,T-10)/T:0,hi=T?(T+10)/T:0;
-  $('#qty-lead').textContent=`Scaled from ${A} adults and ${K} kids (${T} guests). The range column shows ${Math.max(0,T-10)} to ${T+10}.`;
+  document.querySelectorAll('[data-dish]').forEach(b=>b.classList.toggle('active',b.dataset.dish===(S.dishMode||'hybrid')));
+  $('#qty-lead').textContent=`Scaled from ${A} adults and ${K} kids (${T} guests). Range shows ${Math.max(0,T-10)} to ${T+10}.`;
   const val=(f,a,k,dec)=>{const v=f(a,k);return dec?(Math.ceil(v*10)/10).toFixed(1):fmt(Math.ceil(v-1e-9));};
   const rng=(f,a1,k1,a2,k2,dec)=>{const x=val(f,a1,k1,dec),y=val(f,a2,k2,dec);return x===y?x:x+"–"+y;};
   $('#qty').innerHTML=qtyGroups().map(g=>`<div class="sheet"><h3>${esc(g.title)}</h3><p class="lead">${esc(g.lead)}</p><div class="tscroll"><table>
@@ -981,10 +998,19 @@ function renderAll(){renderCountdown();renderHC();renderTasks();renderSeating();
 
 /* ---------- Events ---------- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-tab],[data-filter],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
+  const el=e.target.closest('[data-tab],[data-filter],[data-dish],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
   if(!el)return;
   if(el.dataset.tab){setTab(el.dataset.tab);save();window.scrollTo({top:Math.min(window.scrollY,document.querySelector('.tabs-bar').offsetTop),behavior:'smooth'});}
   else if(el.dataset.filter){S.filter=el.dataset.filter;save();renderFilters();renderBoard();}
+  else if(el.dataset.dish){
+    S.dishMode=el.dataset.dish;
+    const b7=S.budget.find(b=>b.id==='b7');
+    if(b7){
+      if(S.dishMode==='zerodish'){b7.item="Zero-dish disposables: dinner & cake plates, cutlery, kids' cups, IKEA napkins";b7.est=12500;}
+      else{b7.item="Hybrid disposables: cake plates, forks, kids' cups, IKEA napkins";b7.est=6500;}
+    }
+    save();renderQty();renderBudget();
+  }
   else if(el.dataset.del){const [cid,id]=el.dataset.del.split('|');S.custom[cid]=(S.custom[cid]||[]).filter(x=>x.id!==id);delete S.done[id];save();renderTasks();}
   else if(el.dataset.table){S.sel=el.dataset.table;save();renderPlan();renderInspector();renderTList();}
   else if(el.dataset.seat){const t=S.tables[S.sel];if(!t)return;t.seats=Math.max(0,Math.min(24,(+t.seats||0)+(+el.dataset.seat)));save();renderSeating();}
