@@ -436,7 +436,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v13';
+const KEY='lucita85-production-board-v14';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -556,10 +556,10 @@ function seed(){
       {id:'b2',item:'Catering: Pork steak, lamb, sides, warming & serving (3,000 kr × 100 min — negotiate to ~265k)',est:300000,act:''},
       {id:'b3',item:'Main & family cakes (covered by cake makers · candles from home)',est:0,act:0},
       {id:'b4',item:'Alcohol (parked for now · BYOB / family sponsors TBD)',est:0,act:''},
-      {id:'b5',item:'Sodas, coffee, tea, ice (buying at least soda; tap water in ÍR pitchers)',est:12000,act:''},
+      {id:'b5',item:'Sodas (Costco: 2× Coke 6×2L, 1× Coke Zero 6×2L, 1× Sprite, 1× Fanta = 9,195 kr) + coffee/tea/ice',est:11700,act:''},
       {id:'b6',item:'Tablecloths (provided by Auntie Priscilla & Nanet)',est:0,act:0},
       {id:'b7',item:'ÍR real dishes, cutlery & glasses (100% venue dishware + family dishwasher crew)',est:0,act:0},
-      {id:'b8',item:'Supplies (part of $200 USD / ~25.5k cap): IKEA napkins, tin foil, trash bags, guestbook',est:4500,act:''},
+      {id:'b8',item:'Supplies (within $200 USD cap): Costco Duni 250 napkins (999) + Kirkland 200m foil (3,399) + trash bags',est:5400,act:''},
       {id:'b9',item:'Decor (provided by Auntie Priscilla)',est:0,act:0},
       {id:'b10',item:'String Map Pin station (part of $200 USD cap: reuse board/map, pins, 2-color yarn)',est:5000,act:''},
       {id:'b11',item:'DIY photo timeline prints (part of $200 USD cap: guests bring photos + small print run)',est:5000,act:''},
@@ -913,16 +913,16 @@ function qtyGroups(){
      ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
      ['Tin foil (for leftovers)','Wrap any leftovers on remaining plates (no disposable takeaway boxes; aim for low waste)',()=>2,'rolls'],
      ['Real plates, cutlery, glasses','Included in ÍR rental (+ commercial dishwasher)',null,'Included']]},
-   {title:'Lean drinks & alcohol (TBD Auntie Priscilla)',lead:'Compare costco.is Alcohol Click & Collect vs Vínbúðin (buy Mon Dec 28–Tue Dec 29). No hard spirits.',rows:[
-     ['3L Bag-in-Box wine (kassavín)','Vínbúðin 5,000–6,400 kr/box (4 bottles each)',(A)=>Math.max(2,Math.ceil(A/16)),'boxes (3L)'],
-     ['Beer, 33–50 cl cans','Vínbúðin ~430–490 kr/can · lean 0.75 per adult',(A)=>A*0.75,'cans'],
-     ['Sparkling for the 85th toast','1 glass per adult (6 glasses/bottle)',(A)=>A/6,'bottles'],
-     ['Soft drinks and sparkling water (Costco)','0.5 L per adult, 0.75 L per kid',(A,K)=>A*.5+K*.75,'L'],
-     ['Juice & sparkling non-alcoholic','For kids and non-drinkers',(A,K)=>(K+A*.25)/4,'L'],
-     ['Coffee, ground (Costco)','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
+   {title:'Drinks (Verified Costco Iceland prices)',lead:'2L bottles are 2.5× cheaper per liter than cans (133–150 kr/L vs 303–333 kr/L). Skip bottled water (free tap water in ÍR pitchers). Alcohol parked.',rows:[
+     ['Coca-Cola Regular 6 × 2L (12 L)','Costco actual: 1,799 kr/pack (149.92 kr/L) · buy 2 packs = 3,598 kr',()=>2,'packs (24 L)'],
+     ['Coca-Cola Zero 6 × 2L (12 L)','Costco actual: 1,599 kr/pack (133.25 kr/L) · buy 1 pack = 1,599 kr',()=>1,'pack (12 L)'],
+     ['Sprite Zero 20 × 330 ml (6.6 L)','Costco actual: 1,999 kr/pack (302.88 kr/L)',()=>1,'pack (6.6 L)'],
+     ['Fanta Orange Zero 20 × 330 ml (or Egils Appelsín 24-pk: 2,599 kr)','Costco actual: 1,999 kr/pack (302.88 kr/L)',()=>1,'pack (6.6 L)'],
+     ['Tap water in ÍR pitchers','Free Icelandic tap water (skip 1,349–2,579 kr bottled water)',null,'Free'],
+     ['Coffee, ground','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
      ['Tea bags','0.4 per guest',(A,K)=>(A+K)*.4,'bags'],
      ['Ice (buy Dec 29–30)','0.4 kg per guest',(A,K)=>(A+K)*.4,'kg']]},
-   {title:'Cake (TBD Auntie Priscilla)',lead:'Costco sheet cake (~48 servings) is backup. 2 large fridges at ÍR.',rows:[
+   {title:'Cake (Family-covered · Costco backup 3,499 kr)',lead:'Family cake makers cover cake. Costco backup sheet cake (~48 servings) is 3,499 kr (72-hr order notice via Costco app).',rows:[
      ['Total cake servings','1 per guest + 10 spare',(A,K)=>A+K+10,'servings'],
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
@@ -947,9 +947,9 @@ function qtyGroups(){
    ]:[
      ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
      ['Dinner & cake plates, cutlery, glasses','100% ÍR included dishware · family crew runs 2-min commercial dishwasher',null,'Included (0 kr)'],
-     ['Bulk napkins (1 SKU)','IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
+     ['Bulk napkins (1 SKU)','Costco Duni 3-ply 250-ct = 999 kr (beats IKEA!)',(A,K)=>(A+K)*3,'napkins'],
      ['Dish soap, sponges & dish towels','For pre-rinsing / dishwasher shifts',()=>1,'set'],
-     ['Heavy-duty trash bags & tin foil','Wrap any leftovers on remaining plates + 1:00 AM teardown',()=>1,'set'],
+     ['Heavy-duty tin foil & trash bags','Costco Kirkland 200m foil = 3,399 kr (or 2 small Bónus rolls ~1,000 kr)',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]}
@@ -1018,8 +1018,8 @@ document.addEventListener('click',e=>{
     S.dishMode=el.dataset.dish;
     const b7=S.budget.find(b=>b.id==='b7');
     if(b7){
-      if(S.dishMode==='zerodish'){b7.item='Zero-dish bulk disposables: 1 plate SKU (200), 1 cutlery box, 1 napkin pack';b7.est=8500;b7.act='';}
-      else if(S.dishMode==='hybrid'){b7.item='Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack';b7.est=4500;b7.act='';}
+      if(S.dishMode==='zerodish'){b7.item='Zero-dish Costco disposables: 2× Jena 150 plates (3,998) + Love the Earth 500 cutlery (999)';b7.est=5000;b7.act='';}
+      else if(S.dishMode==='hybrid'){b7.item='Hybrid Costco disposables: 1× Jena 150 plates (1,999) + Love the Earth 500 cutlery (999)';b7.est=3000;b7.act='';}
       else{b7.item='ÍR real dishes, cutlery & glasses (100% venue dishware + family dishwasher crew)';b7.est=0;b7.act=0;}
     }
     save();renderQty();renderBudget();
