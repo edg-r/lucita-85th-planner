@@ -431,7 +431,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v3';
+const KEY='lucita85-production-board-v4';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -552,16 +552,16 @@ function seed(){
     budget:[
       {id:'b1',item:'Veislusalur ÍR rental (PAID by Auntie Priscilla)',est:45000,act:45000},
       {id:'b2',item:'Catering (3,000 kr/person · 300k cap)',est:240000,act:''},
-      {id:'b3',item:'Main 85th cake (confirm w/ Auntie Priscilla)',est:45000,act:''},
-      {id:'b4',item:'Vínbúðin: wine, beer, sparkling, spirits (confirm w/ Auntie Priscilla)',est:180000,act:''},
-      {id:'b5',item:'Soft drinks, water, coffee, tea, ice',est:35000,act:''},
-      {id:'b6',item:'Tablecloths (dúkar): 100m white roll @ Allt í köku (~10.3k)',est:10500,act:''},
-      {id:'b7',item:'Flowers and centerpieces',est:50000,act:''},
-      {id:'b8',item:'LED lighting and decorations',est:25000,act:''},
-      {id:'b9',item:'Photo timeline and route map prints',est:30000,act:''},
-      {id:'b10',item:'Karaoke subscription, cables, adapters',est:8000,act:''},
-      {id:'b11',item:"Kids' craft corner",est:10000,act:''},
-      {id:'b12',item:'Disposable cake plates/cutlery, IKEA napkins, leftover boxes',est:12000,act:''}
+      {id:'b3',item:'Main 85th cake (TBD Auntie Priscilla · Costco backup)',est:30000,act:''},
+      {id:'b4',item:'Vínbúðin alcohol (TBD Auntie Priscilla · buy Dec 28–29)',est:180000,act:''},
+      {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:35000,act:''},
+      {id:'b6',item:'Tablecloth roll 100 m @ Allt í köku (covers 22 tables)',est:10315,act:''},
+      {id:'b7',item:'Disposable plates (Krónan), cutlery (Costco), IKEA napkins',est:12000,act:''},
+      {id:'b8',item:'Leftover boxes, trash bags, foil, guestbook',est:10000,act:''},
+      {id:'b9',item:'Flowers & centerpieces (Costco bunches Dec 29)',est:30000,act:''},
+      {id:'b10',item:'LED lighting and decorations',est:15000,act:''},
+      {id:'b11',item:'Photo timeline and route map prints',est:20000,act:''},
+      {id:'b12',item:"Karaoke backup, cables, kids' craft corner",est:12000,act:''}
     ]
   };
 }
@@ -905,33 +905,38 @@ function renderTimeline(){
 /* ---------- Quantities & budget ---------- */
 function qtyGroups(){
   return [
-   {title:'Catering',lead:'For the caterer order and kitchen plan.',rows:[
+   {title:'Catering (3,000 kr/person · 300k cap)',lead:'Locked rate at 3,000 ISK/person. Up to 100 guests fits inside the 300,000 ISK cap.',rows:[
+     ['Catering total @ 3,000 kr/person','Fits 300,000 kr cap up to 100 guests',(A,K)=>(A+K)*3000,'kr'],
      ['Main buffet portions','1 per adult, ½ per kid',(A,K)=>A+K*.5,'portions'],
      ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
      ["Kids' fallback plates",'1 per kid + 2 spare',(A,K)=>K+2,'plates'],
-     ['Leftover boxes','1 per 4 guests',(A,K)=>(A+K)/4,'boxes'],
-     ['Plates, cutlery, glasses','Included in the ÍR rental',null,'Included']]},
-   {title:'Vínbúðin & beverages',lead:'Buy alcohol before Dec 24. Stores close for Christmas.',rows:[
+     ['Leftover boxes','1 per 4 guests (Costco bulk)',(A,K)=>(A+K)/4,'boxes'],
+     ['Real plates, cutlery, glasses','Included in ÍR rental (+ commercial dishwasher)',null,'Included']]},
+   {title:'Vínbúðin & beverages (TBD Auntie Priscilla)',lead:'Best buy day: Mon Dec 28 (latest Tue Dec 29). Vínbúðin closed Dec 25–27.',rows:[
      ['Red and white wine, 75 cl','1 bottle per 2.5 adults',(A)=>A/2.5,'bottles'],
      ['Beer, 33 cl','1.5 per adult',(A)=>A*1.5,'cans'],
      ['Sparkling for the toast','6 glasses per bottle, adults',(A)=>A/6,'bottles'],
      ['Spirits, 70 cl','1 per 20 adults',(A)=>A/20,'bottles'],
      ['Sparkling juice for kids','1 bottle per 6 kids, plus non-drinkers',(A,K)=>(K+A*.2)/6,'bottles'],
-     ['Soft drinks and juice','0.5 L per adult, 1 L per kid',(A,K)=>A*.5+K,'L'],
-     ['Water','0.5 L per guest',(A,K)=>(A+K)*.5,'L'],
-     ['Coffee, ground','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
+     ['Soft drinks and juice (Costco)','0.5 L per adult, 1 L per kid',(A,K)=>A*.5+K,'L'],
+     ['Water (Costco)','0.5 L per guest',(A,K)=>(A+K)*.5,'L'],
+     ['Coffee, ground (Costco)','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
      ['Tea bags','0.4 per guest',(A,K)=>(A+K)*.4,'bags'],
-     ['Ice','0.5 kg per guest',(A,K)=>(A+K)*.5,'kg']]},
-   {title:'Cake',lead:'Room in the 2 large kitchen fridges.',rows:[
+     ['Ice (buy Dec 29–30)','0.5 kg per guest',(A,K)=>(A+K)*.5,'kg']]},
+   {title:'Cake (TBD Auntie Priscilla)',lead:'Costco sheet cake (~48 servings) is backup. 2 large fridges at ÍR.',rows:[
      ['Total cake servings','1 per guest + 10 spare',(A,K)=>A+K+10,'servings'],
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
-   {title:'Venue supplies',lead:'What ÍR does and does not provide.',rows:[
-     ['Tablecloths (dúkar)','18 ÍR tables + 4 buffet and cake tables. Not included',()=>22,'cloths',0,true],
-     ['Napkins','3 per guest',(A,K)=>(A+K)*3,'napkins'],
+   {title:'Venue supplies & disposables (One-Man-Show)',lead:'Buy Mon Dec 28 (latest Tue Dec 29). Tablecloths required by ÍR.',rows:[
+     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · skips midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
+     ['Disposable dinner plates (23 cm, opt.)','Krónan 1,019 kr/50-pk · if going 100% zero-dish',(A,K)=>(A+K+10)/50,'packs (50)'],
+     ['Disposable forks & knives','Check Costco 300-ct first (Krónan 415 kr/12-pk)',(A,K)=>A+K+15,'sets'],
+     ['Napkins (IKEA FANTASTISK)','145–395 kr/50-pk · 3 per guest',(A,K)=>((A+K)*3)/50,'packs (50)'],
+     ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
-     ['Extension cords and HDMI / USB-C adapters','For the AV table',()=>3,'sets']]}
+     ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']]}
   ];
 }
 function renderQty(){
