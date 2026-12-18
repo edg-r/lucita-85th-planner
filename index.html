@@ -415,15 +415,24 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
     <div class="view-head">
       <div><h2>Quantities &amp; budget</h2><p id="qty-lead">Scaled from the headcount strip.</p></div>
       <div class="filters" id="dish-toggle" role="group" aria-label="Dishwashing mode">
-        <button class="fbtn" data-dish="real">ÍR Real Dishes (0 kr · family crew)</button>
-        <button class="fbtn" data-dish="hybrid">Hybrid (ÍR dinner + disposable cake)</button>
-        <button class="fbtn" data-dish="zerodish">Zero-dish (100% disposable)</button>
+        <button class="chip" data-dish="real" aria-pressed="true">ÍR Real Dishes (0 kr · family crew)</button>
+        <button class="chip" data-dish="hybrid" aria-pressed="false">Hybrid (ÍR dinner + disposable cake)</button>
+        <button class="chip" data-dish="zerodish" aria-pressed="false">Zero-dish (100% disposable)</button>
       </div>
     </div>
     <div class="qty-grid" id="qty"></div>
     <div class="sheet budget">
-      <h3>Budget tracker (ISK)</h3>
-      <p class="lead">Starting estimates for Reykjavík prices. Replace them with real quotes as they come in.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
+        <div>
+          <h3 id="budget-title">Budget tracker (ISK)</h3>
+          <p class="lead" id="budget-lead">Verified Costco Iceland &amp; vendor quotes. Switch currencies to view in ISK, USD, or GBP.</p>
+        </div>
+        <div class="filters" id="cur-toggle" role="group" aria-label="Display currency">
+          <button class="chip" data-cur="ISK" aria-pressed="true">ISK (kr)</button>
+          <button class="chip" data-cur="USD" aria-pressed="false">USD ($)</button>
+          <button class="chip" data-cur="GBP" aria-pressed="false">GBP (£)</button>
+        </div>
+      </div>
       <div class="budget-stats" id="budget-stats"></div>
       <div class="tscroll"><table id="budget"></table></div>
       <div style="margin-top:10px"><button class="btn" data-act="add-budget">Add budget line</button></div>
@@ -525,7 +534,7 @@ const TABLE_GEO=[
 ];
 function seed(){
   return {
-    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', notes:'',
+    v:1, done:{}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', currency:'ISK', notes:'',
     hc:{adults:64,kids:16,elderly:6},
     tables:{
       head:{name:'Lucita & immediate family',seats:10,note:'Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen, a little back from the speakers.'},
@@ -605,6 +614,16 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const isk=n=>fmt(n)+' kr';
+const FX={ISK:1,USD:127.4,GBP:162.8};
+const cur=()=>FX[S.currency]?S.currency:'ISK';
+function money(n){
+  const c=cur(),v=n/FX[c];
+  if(c==='USD')return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(c==='GBP')return '£'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return fmt(n)+' kr';
+}
+function toDisp(n){if(n===''||n==null)return '';const c=cur();return c==='ISK'?Math.round(+n):Math.round((+n/FX[c])*100)/100;}
+function fromDisp(v){const c=cur();return c==='ISK'?Math.round(+v):Math.round(+v*FX[c]);}
 const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function todayDay(){
   const t=new Date();
@@ -908,7 +927,7 @@ function renderTimeline(){
 function qtyGroups(){
   return [
    {title:'Catering (300k min · Pork steak & lamb)',lead:'3,000 ISK/person with 100-person minimum (300,000 ISK). Staffed buffet line.',rows:[
-     ['Catering total (100-person minimum)','3,000 kr/person · 100 min = 300,000 kr',(A,K)=>Math.max(100,A+K)*3000,'kr'],
+     ['Catering total (100-person minimum)','3,000 kr/person · 100 min = 300,000 kr',(A,K)=>Math.max(100,A+K)*3000/FX[cur()],cur()==='USD'?'USD':cur()==='GBP'?'GBP':'kr',cur()!=='ISK'],
      ['Main buffet portions','1 per adult, ½ per kid (same food, smaller kid portion)',(A,K)=>A+K*.5,'portions'],
      ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
      ['Tin foil (for leftovers)','Wrap any leftovers on remaining plates (no disposable takeaway boxes; aim for low waste)',()=>2,'rolls'],
@@ -958,7 +977,7 @@ function qtyGroups(){
 function renderQty(){
   const A=+S.hc.adults||0,K=+S.hc.kids||0,T=A+K;
   const lo=T?Math.max(0,T-10)/T:0,hi=T?(T+10)/T:0;
-  document.querySelectorAll('[data-dish]').forEach(b=>b.classList.toggle('active',b.dataset.dish===(S.dishMode||'real')));
+  document.querySelectorAll('[data-dish]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dish===(S.dishMode||'real')));
   $('#qty-lead').textContent=`Scaled from ${A} adults and ${K} kids (${T} guests). Range shows ${Math.max(0,T-10)} to ${T+10}.`;
   const val=(f,a,k,dec)=>{const v=f(a,k);return dec?(Math.ceil(v*10)/10).toFixed(1):fmt(Math.ceil(v-1e-9));};
   const rng=(f,a1,k1,a2,k2,dec)=>{const x=val(f,a1,k1,dec),y=val(f,a2,k2,dec);return x===y?x:x+"–"+y;};
@@ -968,8 +987,13 @@ function renderQty(){
    </tbody></table></div></div>`).join('');
 }
 function renderBudget(){
-  $('#budget').innerHTML=`<thead><tr><th>Line item</th><th class="num">Estimate</th><th class="num">Actual</th><th></th></tr></thead><tbody>
-   ${S.budget.map(b=>`<tr><td><input class="txt" data-bfield="${b.id}|item" value="${esc(b.item)}" aria-label="Line item"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|est" value="${esc(b.est)}" aria-label="Estimate"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|act" value="${esc(b.act)}" placeholder="–" aria-label="Actual"></td><td><button class="x" data-delbudget="${b.id}" aria-label="Remove line">×</button></td></tr>`).join('')}
+  const c=cur(),step=c==='ISK'?1000:10;
+  const bt=$('#budget-title'),bl=$('#budget-lead');
+  if(bt)bt.textContent=`Budget tracker (${c})`;
+  if(bl)bl.textContent=c==='ISK'?'Verified Costco Iceland & vendor quotes. Switch currencies to view in ISK, USD, or GBP.':`Showing ${c} at ~${FX[c]} ISK/${c}. All edits convert and save cleanly in ISK.`;
+  document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===c));
+  $('#budget').innerHTML=`<thead><tr><th>Line item</th><th class="num">Estimate (${c})</th><th class="num">Actual (${c})</th><th></th></tr></thead><tbody>
+   ${S.budget.map(b=>`<tr><td><input class="txt" data-bfield="${b.id}|item" value="${esc(b.item)}" aria-label="Line item"></td><td><input type="number" min="0" step="${step}" data-bfield="${b.id}|est" value="${esc(toDisp(b.est))}" aria-label="Estimate"></td><td><input type="number" min="0" step="${step}" data-bfield="${b.id}|act" value="${esc(toDisp(b.act))}" placeholder="–" aria-label="Actual"></td><td><button class="x" data-delbudget="${b.id}" aria-label="Remove line">×</button></td></tr>`).join('')}
    </tbody><tfoot>
     <tr><td>Subtotal</td><td class="num" id="bt-est"></td><td class="num" id="bt-act"></td><td></td></tr>
     <tr><td>+15% contingency buffer (on remaining)</td><td class="num" id="bt-buf"></td><td class="num">–</td><td></td></tr>
@@ -987,14 +1011,14 @@ function renderBudgetTotals(){
   const totWithBuf=est+buf;
   const actN=S.budget.filter(b=>b.act!==''&&b.act!=null).length;
   const e=$('#bt-est'),a=$('#bt-act'),bf=$('#bt-buf'),tt=$('#bt-tot');
-  if(e)e.textContent=isk(est);
-  if(a)a.textContent=actN?isk(act):'–';
-  if(bf)bf.textContent=isk(buf);
-  if(tt)tt.textContent=isk(totWithBuf);
-  $('#budget-stats').innerHTML=`<div class="tot"><b>${isk(est)}</b><span>base estimate (${isk(est/T)}/guest)</span></div>
-   <div class="tot"><b>${isk(totWithBuf)}</b><span>with +15% buffer (+${isk(buf)})</span></div>
-   <div class="tot"><b>${isk(remWithBuf)}</b><span>remaining unpaid w/ 15% buffer</span></div>
-   <div class="tot"><b>${actN?isk(act):'–'}</b><span>paid so far (${actN} of ${S.budget.length} lines)</span></div>`;
+  if(e)e.textContent=money(est);
+  if(a)a.textContent=actN?money(act):'–';
+  if(bf)bf.textContent=money(buf);
+  if(tt)tt.textContent=money(totWithBuf);
+  $('#budget-stats').innerHTML=`<div class="tot"><b>${money(est)}</b><span>base estimate (${money(est/T)}/guest)</span></div>
+   <div class="tot"><b>${money(totWithBuf)}</b><span>with +15% buffer (+${money(buf)})</span></div>
+   <div class="tot"><b>${money(remWithBuf)}</b><span>remaining unpaid w/ 15% buffer</span></div>
+   <div class="tot"><b>${actN?money(act):'–'}</b><span>paid so far (${actN} of ${S.budget.length} lines)</span></div>`;
 }
 
 /* ---------- Tabs & full render ---------- */
@@ -1010,10 +1034,11 @@ function renderAll(){renderCountdown();renderHC();renderTasks();renderSeating();
 
 /* ---------- Events ---------- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-tab],[data-filter],[data-dish],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
+  const el=e.target.closest('[data-tab],[data-filter],[data-dish],[data-cur],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
   if(!el)return;
   if(el.dataset.tab){setTab(el.dataset.tab);save();window.scrollTo({top:Math.min(window.scrollY,document.querySelector('.tabs-bar').offsetTop),behavior:'smooth'});}
   else if(el.dataset.filter){S.filter=el.dataset.filter;save();renderFilters();renderBoard();}
+  else if(el.dataset.cur){S.currency=el.dataset.cur;save();renderQty();renderBudget();}
   else if(el.dataset.dish){
     S.dishMode=el.dataset.dish;
     const b7=S.budget.find(b=>b.id==='b7');
@@ -1073,7 +1098,7 @@ document.addEventListener('input',e=>{
   else if(d.owner){S.owners[d.owner]=t.value;save();}
   else if(d.tfield){const tb=S.tables[S.sel];if(!tb)return;tb[d.tfield]=d.tfield==='seats'?Math.max(0,Math.min(24,parseInt(t.value,10)||0)):t.value;save();renderPlan();renderSeatTotals();renderTList();}
   else if(d.sfield){const [coll,id,f]=d.sfield.split('|');const o=S[coll].find(x=>x.id===id);if(!o)return;o[f]=f==='dur'?Math.max(0,parseInt(t.value,10)||0):t.value;save();renderTimeline();if(f==='dur'){const lead=document.querySelector('#roster .lead');if(lead){const total=S.speakers.reduce((a,s)=>a+(+s.dur||0),0);lead.textContent=lead.textContent.replace(/run \d+ min/,'run '+total+' min');}}}
-  else if(d.bfield){const [id,f]=d.bfield.split('|');const b=S.budget.find(x=>x.id===id);if(!b)return;b[f]=f==='item'?t.value:(t.value===''?(f==='act'?'':0):+t.value);save();renderBudgetTotals();}
+  else if(d.bfield){const [id,f]=d.bfield.split('|');const b=S.budget.find(x=>x.id===id);if(!b)return;b[f]=f==='item'?t.value:(t.value===''?(f==='act'?'':0):fromDisp(t.value));save();renderBudgetTotals();}
   else if(t.id==='notes'){S.notes=t.value;save();}
 });
 
