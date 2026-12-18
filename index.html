@@ -431,7 +431,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v1';
+const KEY='lucita85-production-board-v2';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -490,20 +490,21 @@ const CARDS=[
     ['Confirm the order of speeches and videos',27],
     ["Stock the kids' craft and coloring corner",27],
     ['Print MC cue cards',29]]},
-  {id:'catering',pillar:'food',title:'Catering',owner:'Food lead',items:[
-    ['Lock the caterer at 80 ±10 guests',22],
+  {id:'catering',pillar:'food',title:'Catering (3,000 kr/person · 300k cap)',owner:'Edgar',items:[
+    ['Lock final headcount (80 ±10) at 3,000 kr/person (240k at 80, up to 100 within 300k budget)',22],
     ['Confirm kids are counted, with kid-friendly fallback dishes',22],
     ['Confirm use of ÍR plates, cutlery, glasses, ovens and warming plate',23],
     ['Confirm the 4:30 PM delivery window and leftover boxes',23]]},
-  {id:'drinks',pillar:'food',title:'Drinks & alcohol',owner:'Bar lead',items:[
+  {id:'drinks',pillar:'food',title:'Drinks & alcohol (confirm w/ Auntie Priscilla)',owner:'Auntie Priscilla? (TBD)',items:[
+    ['Ask Auntie Priscilla if she can cover drinks and alcohol',19,true],
     ['Buy all alcohol at Vínbúðin before the Christmas closures',23,true],
-    ["Buy non-alcoholic and kids' drinks",28],
-    ['Coffee and tea service for the cake',28],
+    ["Costco bulk run: soft drinks, sparkling water, juices, coffee, tea",23],
     ['Bring ice for the kitchen freezer',30],
     ['Stock the 2 drink coolers and the bar counter',30]]},
-  {id:'cake',pillar:'food',title:'Birthday cake & homemade cakes',owner:'Mom',items:[
-    ['Confirm each cake maker and what they will bake',21],
-    ['Order the main 85th cake for 85–95 servings',22],
+  {id:'cake',pillar:'food',title:'Birthday cake & homemade cakes (confirm w/ Auntie Priscilla)',owner:'Auntie Priscilla? (TBD)',items:[
+    ['Ask Auntie Priscilla if she can cover the main birthday cake',19,true],
+    ['Confirm each family/friend cake maker and what they will bake',21],
+    ['Order or lock main 85th cake (85–95 servings total with homemade cakes)',22],
     ["Reserve shelf space in ÍR's 2 large kitchen fridges",23],
     ['Set cake drop-off times and allergy labels',27],
     ['Pack "8" and "5" candles, lighter, cake knife and server',29],
@@ -550,9 +551,9 @@ function seed(){
     ],
     budget:[
       {id:'b1',item:'Veislusalur ÍR rental (confirm with Auntie Priscilla)',est:120000,act:''},
-      {id:'b2',item:'Catering, 80 guests',est:520000,act:''},
-      {id:'b3',item:'Main 85th cake',est:45000,act:''},
-      {id:'b4',item:'Vínbúðin: wine, beer, sparkling, spirits',est:180000,act:''},
+      {id:'b2',item:'Catering (3,000 kr/person · 300k cap)',est:240000,act:''},
+      {id:'b3',item:'Main 85th cake (confirm w/ Auntie Priscilla)',est:45000,act:''},
+      {id:'b4',item:'Vínbúðin: wine, beer, sparkling, spirits (confirm w/ Auntie Priscilla)',est:180000,act:''},
       {id:'b5',item:'Soft drinks, water, coffee, tea, ice',est:35000,act:''},
       {id:'b6',item:'Tablecloths (dúkar), 22 tables',est:40000,act:''},
       {id:'b7',item:'Flowers and centerpieces',est:50000,act:''},
