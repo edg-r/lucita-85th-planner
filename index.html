@@ -435,7 +435,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v7';
+const KEY='lucita85-production-board-v8';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -966,19 +966,31 @@ function renderQty(){
 function renderBudget(){
   $('#budget').innerHTML=`<thead><tr><th>Line item</th><th class="num">Estimate</th><th class="num">Actual</th><th></th></tr></thead><tbody>
    ${S.budget.map(b=>`<tr><td><input class="txt" data-bfield="${b.id}|item" value="${esc(b.item)}" aria-label="Line item"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|est" value="${esc(b.est)}" aria-label="Estimate"></td><td><input type="number" min="0" step="1000" data-bfield="${b.id}|act" value="${esc(b.act)}" placeholder="–" aria-label="Actual"></td><td><button class="x" data-delbudget="${b.id}" aria-label="Remove line">×</button></td></tr>`).join('')}
-   </tbody><tfoot><tr><td>Total</td><td class="num" id="bt-est"></td><td class="num" id="bt-act"></td><td></td></tr></tfoot>`;
+   </tbody><tfoot>
+    <tr><td>Subtotal</td><td class="num" id="bt-est"></td><td class="num" id="bt-act"></td><td></td></tr>
+    <tr><td>+15% contingency buffer (on remaining)</td><td class="num" id="bt-buf"></td><td class="num">–</td><td></td></tr>
+    <tr><td>Total with 15% buffer</td><td class="num" id="bt-tot"></td><td class="num">–</td><td></td></tr>
+   </tfoot>`;
   renderBudgetTotals();
 }
 function renderBudgetTotals(){
   const T=(+S.hc.adults||0)+(+S.hc.kids||0)||1;
   const est=S.budget.reduce((a,b)=>a+(+b.est||0),0);
   const act=S.budget.reduce((a,b)=>a+(+b.act||0),0);
+  const rem=S.budget.reduce((a,b)=>a+(b.act!==''&&b.act!=null?0:(+b.est||0)),0);
+  const buf=Math.round(rem*0.15);
+  const remWithBuf=rem+buf;
+  const totWithBuf=est+buf;
   const actN=S.budget.filter(b=>b.act!==''&&b.act!=null).length;
-  const e=$('#bt-est'),a=$('#bt-act');if(e)e.textContent=isk(est);if(a)a.textContent=actN?isk(act):'–';
-  $('#budget-stats').innerHTML=`<div class="tot"><b>${isk(est)}</b><span>estimated total</span></div>
-   <div class="tot"><b>${isk(est/T)}</b><span>estimated per guest (${T})</span></div>
-   <div class="tot"><b>${actN?isk(act):'–'}</b><span>actual so far, ${actN} of ${S.budget.length} lines</span></div>
-   <div class="tot"><b>${actN?isk(act/T):'–'}</b><span>actual per guest</span></div>`;
+  const e=$('#bt-est'),a=$('#bt-act'),bf=$('#bt-buf'),tt=$('#bt-tot');
+  if(e)e.textContent=isk(est);
+  if(a)a.textContent=actN?isk(act):'–';
+  if(bf)bf.textContent=isk(buf);
+  if(tt)tt.textContent=isk(totWithBuf);
+  $('#budget-stats').innerHTML=`<div class="tot"><b>${isk(est)}</b><span>base estimate (${isk(est/T)}/guest)</span></div>
+   <div class="tot"><b>${isk(totWithBuf)}</b><span>with +15% buffer (+${isk(buf)})</span></div>
+   <div class="tot"><b>${isk(remWithBuf)}</b><span>remaining unpaid w/ 15% buffer</span></div>
+   <div class="tot"><b>${actN?isk(act):'–'}</b><span>paid so far (${actN} of ${S.budget.length} lines)</span></div>`;
 }
 
 /* ---------- Tabs & full render ---------- */
