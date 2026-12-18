@@ -435,7 +435,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v6';
+const KEY='lucita85-production-board-v7';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -560,7 +560,7 @@ function seed(){
       {id:'b4',item:'Vínbúðin alcohol (TBD Auntie Priscilla · buy Dec 28–29)',est:180000,act:''},
       {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:35000,act:''},
       {id:'b6',item:'Tablecloth roll 100 m @ Allt í köku (covers 22 tables)',est:10315,act:''},
-      {id:'b7',item:'Hybrid disposables: cake plates, cake forks, IKEA napkins',est:5500,act:''},
+      {id:'b7',item:'Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack',est:4500,act:''},
       {id:'b8',item:'Leftover boxes, trash bags, foil, guestbook',est:10000,act:''},
       {id:'b9',item:'Flowers & centerpieces (Costco bunches Dec 29)',est:30000,act:''},
       {id:'b10',item:'LED lighting and decorations',est:15000,act:''},
@@ -931,21 +931,20 @@ function qtyGroups(){
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
-   {title:'Venue supplies & disposables (One-Man-Show)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 100% disposable plates & cutlery for everyone (only ÍR glasses to rinse at 1:00 AM). Buy Mon Dec 28.':'Hybrid mode: ÍR real dinner plates, cutlery & glasses for everyone (+ 2-min dishwasher); disposable cake plates & forks. Buy Mon Dec 28.',rows:S.dishMode==='zerodish'?[
-     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · covers all 22 tables',()=>1,'roll (100 m)',0,true],
-     ['Disposable dinner plates (23 cm)','Krónan 1,019 kr/50-pk · everyone uses the same',(A,K)=>(A+K+10)/50,'packs (50)'],
-     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · zero midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
-     ['Disposable forks & knives (full)','Check Costco 300-ct first (Krónan 415 kr/12-pk)',(A,K)=>A+K+15,'sets'],
-     ['Napkins (IKEA FANTASTISK)','145–395 kr/50-pk · 3 per guest',(A,K)=>((A+K)*3)/50,'packs (50)'],
+   {title:'Venue supplies & disposables (One-Man-Show)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 1 bulk plate SKU (dinner + cake), 1 bulk cutlery box, 1 bulk napkin pack. Buy Mon Dec 28.':'Hybrid mode: ÍR real dinnerware (+ 2-min dishwasher); 1 bulk plate SKU + bulk forks for cake. Buy Mon Dec 28.',rows:S.dishMode==='zerodish'?[
+     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · 1 roll covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['All-purpose plates (1 bulk SKU)','Dinner + cake on the same plate (~2 per guest + 20 spare)',(A,K)=>(A+K)*2+20,'plates'],
+     ['Bulk cutlery (1 combo box)','Costco 300-ct box · same forks/knives for dinner & cake',(A,K)=>(A+K)*2+20,'pieces'],
+     ['Bulk napkins (1 SKU)','Costco or IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
      ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]:[
-     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · 1 roll covers all 22 tables',()=>1,'roll (100 m)',0,true],
      ['Dinner plates, cutlery & glasses','ÍR included set for everyone (+ 2-min commercial dishwasher)',null,'Included'],
-     ['Disposable cake plates (19 cm)','Krónan 409 kr/25-pk · skips midnight dishes',(A,K)=>(A+K+10)/25,'packs (25)'],
-     ['Disposable cake forks','Check Costco bulk first (Krónan 415 kr/12-pk)',(A,K)=>A+K+10,'forks'],
-     ['Napkins (IKEA FANTASTISK)','145–395 kr/50-pk · 3 per guest',(A,K)=>((A+K)*3)/50,'packs (50)'],
+     ['All-purpose plates (1 bulk SKU)','1 per guest + 15 spare for cake & seconds',(A,K)=>A+K+15,'plates'],
+     ['Bulk forks (1 box)','Costco bulk box for cake',(A,K)=>A+K+15,'forks'],
+     ['Bulk napkins (1 SKU)','Costco or IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
      ['Heavy-duty trash bags, foil, towels','Costco bulk for 1:00 AM teardown',()=>1,'set'],
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
@@ -1003,8 +1002,8 @@ document.addEventListener('click',e=>{
     S.dishMode=el.dataset.dish;
     const b7=S.budget.find(b=>b.id==='b7');
     if(b7){
-      if(S.dishMode==='zerodish'){b7.item='Zero-dish disposables: dinner & cake plates, cutlery, IKEA napkins';b7.est=11500;}
-      else{b7.item='Hybrid disposables: cake plates, cake forks, IKEA napkins';b7.est=5500;}
+      if(S.dishMode==='zerodish'){b7.item='Zero-dish bulk disposables: 1 plate SKU (200), 1 cutlery box, 1 napkin pack';b7.est=8500;}
+      else{b7.item='Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack';b7.est=4500;}
     }
     save();renderQty();renderBudget();
   }
