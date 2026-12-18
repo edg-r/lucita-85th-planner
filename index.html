@@ -301,7 +301,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
       <div class="medallion" aria-live="polite"><b id="cd-days">12</b><span id="cd-label">days to<br>Dec 30</span></div>
     </div>
     <div class="lockbar">
-      <span class="lock"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Lock caterer, tablecloths &amp; Vínbúðin by Dec 23</span>
+      <span class="lock"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Lock caterer &amp; confirm projector by Dec 23</span>
       <span class="lock-note" id="lock-note">Reykjavík shops, bakeries and Vínbúðin close for Christmas, Dec 24–26.</span>
     </div>
     <div class="route-row">
@@ -436,7 +436,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v14';
+const KEY='lucita85-production-board-v15';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -494,21 +494,21 @@ const CARDS=[
     ['Confirm the order of speeches and videos',27],
     ["Stock the kids' craft and coloring corner",27],
     ['Print MC cue cards',29]]},
-  {id:'catering',pillar:'food',title:'Catering (300k min · Pork steak & lamb buffet)',owner:'Edgar',items:[
-    ['Finalize catering booking & payment schedule tomorrow (3,000 kr × 100 min = 300k; includes sides, sauces, warming gear & serving)',19,true],
-    ['Confirm staffed buffet line setup & use of ÍR plates, cutlery, glasses',23],
-    ['Confirm delivery/setup time; pack tin foil to wrap any leftovers on remaining plates (no disposable takeaway boxes, aim for low food waste)',23]]},
-  {id:'drinks',pillar:'food',title:'Drinks & alcohol (theory-craft: BYOB / Drink Sponsors)',owner:'Edgar',items:[
-    ['Pick drinks strategy: Toast + BYOB (~30k) OR ask 3–4 family drink sponsors to split (~12k each)',20,true],
-    ['Buy alcohol via costco.is Click & Collect or Vínbúðin (Mon Dec 28–Tue Dec 29)',28],
-    ["Costco/Bónus bulk run: sodas, juice, coffee, tea (Mon Dec 28)",28],
-    ['Bring ice for the kitchen freezer',30],
-    ['Stock the 2 drink coolers and the bar counter',30]]},
+  {id:'catering',pillar:'food',title:'Catering (Pork steak & lamb · aim ~265k)',owner:'Edgar',items:[
+    ['Finalize catering booking & payment schedule tomorrow (ask to lower 100-person min to 80–85 or drop serving staff to hit 300k total budget)',19,true],
+    ['Confirm buffet line setup & 100% ÍR real plates, cutlery, glasses (family dishwasher crew)',23],
+    ['Confirm delivery/setup time; use tin foil to wrap any leftovers on remaining plates (no takeaway boxes, aim for low waste)',23]]},
+  {id:'drinks',pillar:'food',title:'Drinks & Costco run (verified prices · 13,593 kr)',owner:'Edgar',items:[
+    ['Costco Mon Dec 28 run: 2× Coke 6×2L (3,598) + 1× Coke Zero 6×2L (1,599) + 1× Sprite Zero 20-pk (1,999) + 1× Fanta Orange Zero 20-pk (1,999) = 9,195 kr',28],
+    ['Costco Mon Dec 28 supplies: Duni 3-ply 250 napkins (999) + Kirkland 200m Heavy Duty Foil (3,399, or 2 small Bónus rolls ~1k)',28],
+    ['Bónus/Costco: 1 kg ground coffee, tea, trash bags & ice (skip bottled water, use free tap water in ÍR pitchers)',28],
+    ['Decide alcohol later (parked at 0 kr · BYOB or family sponsors)',28],
+    ['Stock the 2 drink coolers and bar counter; fill ÍR water pitchers',30]]},
   {id:'cake',pillar:'food',title:'Birthday cake & homemade cakes (family-covered!)',owner:'Mom',items:[
-    ['Confirm each family/friend cake maker and which cake is the 85th centerpiece',21],
+    ['Confirm each family/friend cake maker and which cake is the 85th centerpiece (backup: Costco sheet cake 3,499 kr, order 72 hrs ahead by Dec 26–27)',21],
     ["Reserve shelf space in ÍR's 2 large kitchen fridges",23],
     ['Set cake drop-off times',27],
-    ['Pack "8" and "5" candles, lighter, cake knife and server',29],
+    ['Pack "8" and "5" candles, lighter, cake knife and server (from home)',29],
     ['All cakes into the fridges by 4:00 PM',30]]}
 ];
 const TABLE_GEO=[
