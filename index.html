@@ -435,7 +435,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v9';
+const KEY='lucita85-production-board-v10';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -477,29 +477,29 @@ const CARDS=[
     ['Download karaoke tracks as MP4, with a Karafun backup',27],
     ['Set up the lyrics display through the projector',29]]},
   {id:'av',pillar:'venue',title:'Projector & AV',owner:'AV lead',items:[
-    ['Confirm the ÍR projector, screen and podium',22],
-    ['Pack HDMI and USB-C adapters plus extension cords',28],
+    ['CONFIRM PROJECTOR (currently "maybe"): check if ÍR built-in works or line up backup projector',21,true],
+    ['Confirm Auntie Priscilla mic & sound system cables (HDMI / USB-C / aux)',22],
     ["AV walkthrough: tribute video, brother's video, karaoke lyrics",29],
-    ['Day-of sound check at 3:30 PM',30]]},
+    ['Day-of sound & projector check (whole-day setup available)',30]]},
   {id:'decor',pillar:'venue',title:'Decorations: Philippines to Iceland',owner:'Edgar',items:[
-    ['Get tablecloths (dúkar) for all 18 tables + buffet tables (100 m roll @ Allt í köku, Mon Dec 28)',28,true],
+    ['Confirm tablecloth count with Auntie Priscilla & Nanet (need ~22 for 18 tables + buffet/cake)',22],
     ['DIY photo timeline (guest-contributed photos + small print run)',26],
     ['Set up String Map Pin station (world map on foam board, pushpins, 2 yarn colors: journey to Iceland + where kids have gone)',26],
     ['Confirm 75% provided decor + simple centerpieces',23],
     ['Welcome sign and memory guestbook table',27],
     ['Coat and boot drop by the elevator: racks, hangers, mats',28],
-    ['Lay tablecloths and centerpieces from 3:00 PM',30]]},
+    ['Whole-day setup: lay tablecloths, centerpieces & timeline wall',30]]},
   {id:'program',pillar:'venue',title:'Program: the journey arc',owner:'MC',items:[
     ['Draft the 4-chapter script with the MC',24],
     ['Build the Philippines roots slides for Chapter I',26],
     ['Confirm the order of speeches and videos',27],
     ["Stock the kids' craft and coloring corner",27],
     ['Print MC cue cards',29]]},
-  {id:'catering',pillar:'food',title:'Catering (3,000 kr/person · 300k cap)',owner:'Edgar',items:[
-    ['Lock final headcount (80 ±10) at 3,000 kr/person (240k at 80, up to 100 within 300k budget)',22],
-    ['Confirm kids are counted at smaller portion size (same menu, plates and cups)',22],
-    ['Confirm use of ÍR plates, cutlery, glasses, ovens and warming plate',23],
-    ['Confirm the 4:30 PM delivery window and leftover boxes',23]]},
+  {id:'catering',pillar:'food',title:'Catering (300k min · Pork steak & lamb buffet)',owner:'Edgar',items:[
+    ['Confirm 3,000 kr × 100 min (300,000 kr): confirm sides, sauces & warming gear included',22],
+    ['Check dietary/non-pork/allergy needs among guests',22],
+    ['Confirm staffed buffet line setup & use of ÍR plates, cutlery, glasses',23],
+    ['Confirm delivery/setup time and bring leftover boxes (100 portions for ~80 guests!)',23]]},
   {id:'drinks',pillar:'food',title:'Drinks & alcohol (confirm w/ Auntie Priscilla)',owner:'Auntie Priscilla? (TBD)',items:[
     ['Ask Auntie Priscilla if she can cover drinks and alcohol',19,true],
     ['Buy lean alcohol (3L Bag-in-Box wine, beer, toast sparkling) via costco.is Click & Collect or Vínbúðin (Mon Dec 28)',28,true],
@@ -544,7 +544,8 @@ function seed(){
       kids:{name:"Kids' corner",seats:14,note:'Kids ages 4–11. Kept away from the bar and the balcony door. Coloring and crafts here.'}
     },
     shout:[
-      {id:'priscilla',name:'Auntie Priscilla',why:'She brought Lucita to Iceland and encouraged her to stay, and she secured Veislusalur ÍR for tonight. Her thank-you opens The Crossing chapter.',ready:false,fixed:true},
+      {id:'priscilla',name:'Auntie Priscilla',why:'She brought Lucita to Iceland and encouraged her to stay, paid for Veislusalur ÍR, and brought the mic, sound system, and tablecloths. Her thank-you opens The Crossing chapter.',ready:false,fixed:true},
+      {id:'nanet',name:'Nanet',why:'Helped provide tablecloths and venue setup support.',ready:false,fixed:false},
       {id:'cakes',name:'Our cake makers',why:'Family and friends who baked and brought cakes. Read every name aloud just before the candles.',who:'',ready:false,fixed:true}
     ],
     speakers:[
@@ -555,12 +556,12 @@ function seed(){
       {id:'tribute',role:'Centerpiece',kind:'Video',name:'Main tribute video',dur:8,ready:false,note:'Philippines to Iceland, in order, large subtitles. Laptop + USB backup.'}
     ],
     budget:[
-      {id:'b1',item:'Veislusalur ÍR rental (PAID by Auntie Priscilla)',est:45000,act:45000},
-      {id:'b2',item:'Catering (3,000 kr/person · 300k cap)',est:240000,act:''},
-      {id:'b3',item:'Main 85th cake (TBD Auntie Priscilla · Costco backup)',est:30000,act:''},
+      {id:'b1',item:'Veislusalur ÍR rental — 2nd floor, whole-day setup (PAID by Auntie Priscilla)',est:45000,act:45000},
+      {id:'b2',item:'Catering: Pork steak & lamb buffet, staffed (3,000 kr × 100 min)',est:300000,act:''},
+      {id:'b3',item:'Main 85th cake (TBD Auntie Priscilla · family cake makers)',est:30000,act:''},
       {id:'b4',item:'Lean alcohol: 3L box wine, beer, sparkling toast (TBD Auntie Priscilla · costco.is / Vínbúðin)',est:65000,act:''},
       {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:30000,act:''},
-      {id:'b6',item:'Tablecloth roll 100 m @ Allt í köku (covers 22 tables)',est:10315,act:''},
+      {id:'b6',item:'Tablecloths (PROVIDED by Auntie Priscilla & Nanet)',est:0,act:0},
       {id:'b7',item:'Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack',est:4500,act:''},
       {id:'b8',item:'Leftover boxes, trash bags, foil, guestbook',est:10000,act:''},
       {id:'b9',item:'Remaining 25% decor & flowers (75% provided/DIY)',est:10000,act:''},
@@ -910,8 +911,8 @@ function renderTimeline(){
 /* ---------- Quantities & budget ---------- */
 function qtyGroups(){
   return [
-   {title:'Catering (3,000 kr/person · 300k cap)',lead:'Locked rate at 3,000 ISK/person. Up to 100 guests fits inside the 300,000 ISK cap.',rows:[
-     ['Catering total @ 3,000 kr/person','Fits 300,000 kr cap up to 100 guests',(A,K)=>(A+K)*3000,'kr'],
+   {title:'Catering (300k min · Pork steak & lamb)',lead:'3,000 ISK/person with 100-person minimum (300,000 ISK). Staffed buffet line.',rows:[
+     ['Catering total (100-person minimum)','3,000 kr/person · 100 min = 300,000 kr',(A,K)=>Math.max(100,A+K)*3000,'kr'],
      ['Main buffet portions','1 per adult, ½ per kid (same food, smaller kid portion)',(A,K)=>A+K*.5,'portions'],
      ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
      ['Leftover boxes','1 per 4 guests (Costco bulk)',(A,K)=>(A+K)/4,'boxes'],
@@ -931,7 +932,7 @@ function qtyGroups(){
      ['Family-made cakes','40% of servings',(A,K)=>(A+K+10)*.4,'servings'],
      ['"8" and "5" candles, lighter, knife, server','One set',()=>1,'set']]},
    {title:'Venue supplies & disposables (One-Man-Show)',lead:S.dishMode==='zerodish'?'Zero-dish mode: 1 bulk plate SKU (dinner + cake), 1 bulk cutlery box, 1 bulk napkin pack. Buy Mon Dec 28.':'Hybrid mode: ÍR real dinnerware (+ 2-min dishwasher); 1 bulk plate SKU + bulk forks for cake. Buy Mon Dec 28.',rows:S.dishMode==='zerodish'?[
-     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · 1 roll covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
      ['All-purpose plates (1 bulk SKU)','Dinner + cake on the same plate (~2 per guest + 20 spare)',(A,K)=>(A+K)*2+20,'plates'],
      ['Bulk cutlery (1 combo box)','Costco 300-ct box · same forks/knives for dinner & cake',(A,K)=>(A+K)*2+20,'pieces'],
      ['Bulk napkins (1 SKU)','Costco or IKEA FANTASTISK · 3 per guest',(A,K)=>(A+K)*3,'napkins'],
@@ -939,7 +940,7 @@ function qtyGroups(){
      ['Coat hangers','1 per 1.5 guests',(A,K)=>(A+K)/1.5,'hangers'],
      ['Extension cords and HDMI / USB-C adapters','For the AV & karaoke table',()=>3,'sets']
    ]:[
-     ['Tablecloth roll (1.19 m × 100 m)','Allt í köku (~10,315 kr) · 1 roll covers all 22 tables',()=>1,'roll (100 m)',0,true],
+     ['Tablecloths (dúkar)','PROVIDED by Auntie Priscilla & Nanet (confirm count for ~22 tables)',null,'Provided'],
      ['Dinner plates, cutlery & glasses','ÍR included set for everyone (+ 2-min commercial dishwasher)',null,'Included'],
      ['All-purpose plates (1 bulk SKU)','1 per guest + 15 spare for cake & seconds',(A,K)=>A+K+15,'plates'],
      ['Bulk forks (1 box)','Costco bulk box for cake',(A,K)=>A+K+15,'forks'],
