@@ -435,7 +435,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
 <script>
 (function(){
 'use strict';
-const KEY='lucita85-production-board-v8';
+const KEY='lucita85-production-board-v9';
 
 /* ---------- Seed data ---------- */
 const PILLARS=[
@@ -482,9 +482,10 @@ const CARDS=[
     ["AV walkthrough: tribute video, brother's video, karaoke lyrics",29],
     ['Day-of sound check at 3:30 PM',30]]},
   {id:'decor',pillar:'venue',title:'Decorations: Philippines to Iceland',owner:'Edgar',items:[
-    ['Get tablecloths (dúkar) for all 18 tables + buffet tables. ÍR does not provide them',23,true],
-    ['Order prints for the photo timeline and route map wall',22],
-    ['Heirloom floral centerpieces and warm LED winter lighting',23],
+    ['Get tablecloths (dúkar) for all 18 tables + buffet tables (100 m roll @ Allt í köku, Mon Dec 28)',28,true],
+    ['DIY photo timeline (guest-contributed photos + small print run)',26],
+    ['Set up String Map Pin station (world map on foam board, pushpins, 2 yarn colors: journey to Iceland + where kids have gone)',26],
+    ['Confirm 75% provided decor + simple centerpieces',23],
     ['Welcome sign and memory guestbook table',27],
     ['Coat and boot drop by the elevator: racks, hangers, mats',28],
     ['Lay tablecloths and centerpieces from 3:00 PM',30]]},
@@ -501,7 +502,7 @@ const CARDS=[
     ['Confirm the 4:30 PM delivery window and leftover boxes',23]]},
   {id:'drinks',pillar:'food',title:'Drinks & alcohol (confirm w/ Auntie Priscilla)',owner:'Auntie Priscilla? (TBD)',items:[
     ['Ask Auntie Priscilla if she can cover drinks and alcohol',19,true],
-    ['Buy all alcohol at Vínbúðin before the Christmas closures',23,true],
+    ['Buy lean alcohol (3L Bag-in-Box wine, beer, toast sparkling) via costco.is Click & Collect or Vínbúðin (Mon Dec 28)',28,true],
     ["Costco bulk run: soft drinks, sparkling water, juices, coffee, tea",23],
     ['Bring ice for the kitchen freezer',30],
     ['Stock the 2 drink coolers and the bar counter',30]]},
@@ -557,15 +558,15 @@ function seed(){
       {id:'b1',item:'Veislusalur ÍR rental (PAID by Auntie Priscilla)',est:45000,act:45000},
       {id:'b2',item:'Catering (3,000 kr/person · 300k cap)',est:240000,act:''},
       {id:'b3',item:'Main 85th cake (TBD Auntie Priscilla · Costco backup)',est:30000,act:''},
-      {id:'b4',item:'Vínbúðin alcohol (TBD Auntie Priscilla · buy Dec 28–29)',est:180000,act:''},
-      {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:35000,act:''},
+      {id:'b4',item:'Lean alcohol: 3L box wine, beer, sparkling toast (TBD Auntie Priscilla · costco.is / Vínbúðin)',est:65000,act:''},
+      {id:'b5',item:'Costco: sodas, water, juice, coffee, tea, ice, snacks',est:30000,act:''},
       {id:'b6',item:'Tablecloth roll 100 m @ Allt í köku (covers 22 tables)',est:10315,act:''},
       {id:'b7',item:'Hybrid bulk disposables: 1 plate SKU (100), bulk forks, 1 napkin pack',est:4500,act:''},
       {id:'b8',item:'Leftover boxes, trash bags, foil, guestbook',est:10000,act:''},
-      {id:'b9',item:'Flowers & centerpieces (Costco bunches Dec 29)',est:30000,act:''},
-      {id:'b10',item:'LED lighting and decorations',est:15000,act:''},
-      {id:'b11',item:'Photo timeline and route map prints',est:20000,act:''},
-      {id:'b12',item:"Karaoke backup, cables, kids' craft corner",est:12000,act:''}
+      {id:'b9',item:'Remaining 25% decor & flowers (75% provided/DIY)',est:10000,act:''},
+      {id:'b10',item:'String Map Pin station (map print, foam board, pins, 2-color yarn)',est:6000,act:''},
+      {id:'b11',item:'DIY photo timeline prints (guest-contributed photos)',est:5000,act:''},
+      {id:'b12',item:'Karaoke backup, cables, adapters',est:8000,act:''}
     ]
   };
 }
@@ -915,17 +916,15 @@ function qtyGroups(){
      ['Rice, cooked','150 g per adult, 100 g per kid',(A,K)=>A*.15+K*.1,'kg',1],
      ['Leftover boxes','1 per 4 guests (Costco bulk)',(A,K)=>(A+K)/4,'boxes'],
      ['Real plates, cutlery, glasses','Included in ÍR rental (+ commercial dishwasher)',null,'Included']]},
-   {title:'Vínbúðin & beverages (TBD Auntie Priscilla)',lead:'Best buy day: Mon Dec 28 (latest Tue Dec 29). Vínbúðin closed Dec 25–27.',rows:[
-     ['Red and white wine, 75 cl','1 bottle per 2.5 adults',(A)=>A/2.5,'bottles'],
-     ['Beer, 33 cl','1.5 per adult',(A)=>A*1.5,'cans'],
-     ['Sparkling for the toast','6 glasses per bottle, adults',(A)=>A/6,'bottles'],
-     ['Spirits, 70 cl','1 per 20 adults',(A)=>A/20,'bottles'],
-     ['Sparkling juice for kids','1 bottle per 6 kids, plus non-drinkers',(A,K)=>(K+A*.2)/6,'bottles'],
-     ['Soft drinks and juice (Costco)','0.5 L per adult, 1 L per kid',(A,K)=>A*.5+K,'L'],
-     ['Water (Costco)','0.5 L per guest',(A,K)=>(A+K)*.5,'L'],
+   {title:'Lean drinks & alcohol (TBD Auntie Priscilla)',lead:'Compare costco.is Alcohol Click & Collect vs Vínbúðin (buy Mon Dec 28–Tue Dec 29). No hard spirits.',rows:[
+     ['3L Bag-in-Box wine (kassavín)','Vínbúðin 5,000–6,400 kr/box (4 bottles each)',(A)=>Math.max(2,Math.ceil(A/16)),'boxes (3L)'],
+     ['Beer, 33–50 cl cans','Vínbúðin ~430–490 kr/can · lean 0.75 per adult',(A)=>A*0.75,'cans'],
+     ['Sparkling for the 85th toast','1 glass per adult (6 glasses/bottle)',(A)=>A/6,'bottles'],
+     ['Soft drinks and sparkling water (Costco)','0.5 L per adult, 0.75 L per kid',(A,K)=>A*.5+K*.75,'L'],
+     ['Juice & sparkling non-alcoholic','For kids and non-drinkers',(A,K)=>(K+A*.25)/4,'L'],
      ['Coffee, ground (Costco)','0.7 cups per guest, 10 g a cup',(A,K)=>(A+K)*.007,'kg',1],
      ['Tea bags','0.4 per guest',(A,K)=>(A+K)*.4,'bags'],
-     ['Ice (buy Dec 29–30)','0.5 kg per guest',(A,K)=>(A+K)*.5,'kg']]},
+     ['Ice (buy Dec 29–30)','0.4 kg per guest',(A,K)=>(A+K)*.4,'kg']]},
    {title:'Cake (TBD Auntie Priscilla)',lead:'Costco sheet cake (~48 servings) is backup. 2 large fridges at ÍR.',rows:[
      ['Total cake servings','1 per guest + 10 spare',(A,K)=>A+K+10,'servings'],
      ['Main 85th cake','60% of servings',(A,K)=>(A+K+10)*.6,'servings'],
