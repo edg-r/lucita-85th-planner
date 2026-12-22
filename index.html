@@ -187,6 +187,29 @@ main{padding:24px 0 60px}
 .tlist li small{display:block;color:var(--muted);font-size:12px}
 .tlist .seats{font-weight:600;color:var(--forest);white-space:nowrap}
 
+/* ---------- Guest list ---------- */
+#view-guests{padding-top:22px}
+.gsum{font-family:var(--serif);font-size:17px;margin:0 0 14px;color:var(--ink)}
+.gsum b{font-family:var(--display);font-weight:500;font-size:30px;color:var(--forest);margin-right:3px}
+.glist{list-style:none;margin:0;padding:10px 16px;background:var(--ivory);border:1px solid var(--rule-strong);border-radius:3px;columns:3 300px;column-gap:30px;column-rule:1px solid var(--rule)}
+.guest{break-inside:avoid;display:grid;grid-template-columns:18px 24px minmax(0,1fr) 48px 108px;gap:3px 6px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--rule)}
+.guest .gn{font-size:12.5px;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums}
+.guest .cb{margin:0}
+.guest input:not(.cb),.guest select{border:1px solid transparent;background:transparent;border-radius:2px;padding:4px 5px;width:100%;min-width:0}
+.guest input:not(.cb):hover,.guest select:hover{border-color:var(--rule-strong)}
+.guest .gname{font-family:var(--serif);font-size:16.5px;color:var(--forest)}
+.guest input.gp{text-align:center;font-size:14px;font-weight:600;border-color:var(--rule-strong);background:#fffdf7}
+.guest .gnote{grid-column:3/5;font-size:13px}
+.guest .gnote::placeholder{color:var(--muted)}
+.guest .toggle{color:var(--ink-soft);padding:3px 10px}
+.guest .toggle[aria-pressed="true"]{background:var(--gold-deep);border-color:var(--gold-deep);color:#1d2b22;font-weight:600}
+.gspeech{font-family:var(--serif);font-size:15px;color:var(--ink-soft);margin:-8px 0 14px}
+.guest select{font-size:13px;cursor:pointer;color:var(--ink-soft)}
+.guest.yes select{background:var(--sage-soft);color:#2a4d39;font-weight:600}
+.guest.maybe select{background:#f3e6c6;color:#6e5522;font-weight:600}
+.guest.no select{background:#f8e7e3;color:#7d332c;font-weight:600}
+.guest.no .gname{color:var(--ink-soft);text-decoration:line-through}
+
 /* ---------- Critical path ---------- */
 .phases{display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -335,6 +358,7 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
   <div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap">
     <nav class="tabs" role="tablist" aria-label="Board views">
       <button class="tab" role="tab" data-tab="canvas">Canvas board</button>
+      <button class="tab" role="tab" data-tab="guests">Guest list</button>
       <button class="tab" role="tab" data-tab="seating">Seating &amp; floor plan</button>
       <button class="tab" role="tab" data-tab="path">Critical path</button>
       <button class="tab" role="tab" data-tab="show">Run of show</button>
@@ -361,6 +385,16 @@ footer{padding:20px 0 34px;font-family:var(--serif);font-style:italic;color:var(
       <h4>Producer's notes</h4>
       <textarea id="notes" placeholder="Vendor phone numbers, ÍR key pickup time, who is driving Lucita…"></textarea>
     </div>
+  </section>
+
+  <section class="view" id="view-guests" role="tabpanel">
+    <div class="view-head">
+      <div><h2>Guest list</h2><p>Numbered to match the handwritten list. Check off guests who are coming and set the final headcount for each party. Mark anyone giving a speech, and add notes. Edits save in this browser only; use Copy share link to send them to another device.</p></div>
+      <div class="filters" id="gfilters" role="group" aria-label="Filter guests by reply"></div>
+    </div>
+    <p class="gsum" id="gsum" aria-live="polite"></p>
+    <p class="gspeech" id="gspeech"></p>
+    <ul class="glist" id="glist"></ul>
   </section>
 
   <section class="view" id="view-seating" role="tabpanel">
@@ -533,9 +567,38 @@ const TABLE_GEO=[
   {id:'t13',kind:'square',x:435,y:558,w:58,h:58,units:1},
   {id:'t14',kind:'square',x:555,y:558,w:58,h:58,units:1}
 ];
+// Guest list, in handwritten order: [name, people in party, reply]
+const GUESTS=[
+  ["Priscilla", 1, "yes"],["Kjartan", 1, "yes"],["Sara", 4, "yes"],["Snaedis", 4, "yes"],
+  ["Ragna", 4, "yes"],["Adith", 1, "yes"],["Guada", 1, "yes"],["Ardee", 1, "yes"],
+  ["Andre", 1, "yes"],["Andre's girlfriend", 1, "none"],["Ariane May", 1, "yes"],["Nora", 1, "yes"],
+  ["Richard", 1, "yes"],["Andrelin", 1, "yes"],["Unnur", 1, "yes"],["Basilia", 1, "maybe"],
+  ["Catherine", 1, "maybe"],["Jocelyn", 1, "none"],["Ragnar", 1, "none"],["Elena", 1, "no"],
+  ["Lita", 1, "no"],["Linda", 1, "maybe"],["Violy", 1, "none"],["Freddie", 1, "yes"],
+  ["Cora", 1, "yes"],["Ingi", 1, "yes"],["Ingi's girlfriend", 1, "yes"],["Dayin", 1, "yes"],
+  ["Victor", 1, "yes"],["Bukay", 1, "none"],["Steindi", 1, "none"],["Riching", 1, "yes"],
+  ["Ging", 1, "none"],["Lea", 1, "none"],["Howard", 1, "no"],["Nene", 1, "yes"],
+  ["Rick", 1, "yes"],["Julie", 1, "none"],["Haldor", 1, "none"],["Analisa", 1, "maybe"],
+  ["Analisa's boyfriend", 1, "none"],["Josephine", 1, "none"],["Zaide", 1, "none"],["Eva", 1, "yes"],
+  ["Ray", 1, "yes"],["Imelda", 1, "none"],["Ernie", 1, "none"],["Marose", 1, "none"],
+  ["Ernesto", 1, "none"],["Cora S.", 1, "none"],["Ronald", 1, "none"],["Marie", 1, "none"],
+  ["Josephine", 1, "none"],["Raul", 1, "none"],["Fr. Denis", 1, "yes"],["Fr. Mercuro", 1, "yes"],
+  ["Fr. Mihaylo", 1, "yes"],["Brod Mike", 1, "none"],["Sis April", 1, "none"],["Napoleon", 1, "yes"],
+  ["Ermie", 1, "yes"],["Anna", 1, "none"],["Ron", 1, "none"],["Lydia", 1, "yes"],
+  ["Lilia", 1, "yes"],["Candy", 1, "yes"],["Lory", 1, "none"],["Sis", 1, "none"],
+  ["Roger", 1, "yes"],["Vimin", 1, "yes"],["Nila", 1, "yes"],["Gerry", 1, "yes"],
+  ["Annabele", 1, "yes"],["Efenita", 1, "yes"],["Chona", 1, "yes"],["Adela", 1, "yes"],
+  ["Jerry", 1, "yes"],["Nida", 1, "yes"],["Charina M.", 1, "none"],["Ricky", 1, "none"],
+  ["Joy", 1, "none"],["Lyzel", 1, "yes"],["Vlado", 1, "yes"],["Richie", 1, "none"],
+  ["Richie's wife", 1, "none"],["Baby Castro", 1, "yes"],["Emmie", 1, "yes"],["Bobit", 1, "none"],
+  ["Nanette", 2, "yes"],["Lonie", 1, "none"],["Jason", 1, "none"],["Nelson", 2, "yes"],
+  ["Baby", 1, "yes"],["Cecile", 1, "yes"],["Axel", 1, "none"],["Nelia", 1, "yes"],
+  ["Eda + Rico", 2, "yes"],["Gigi", 1, "yes"],["Emelita + Emil", 2, "yes"],["Gigi", 1, "none"]
+];
+const REPLIES=[['yes','Coming'],['maybe','Maybe'],['none','No reply'],['no','Not coming']];
 function seed(){
   return {
-    v:1, done:{'decor-0':true}, owners:{}, custom:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', currency:'ISK', notes:'',
+    v:1, done:{'decor-0':true}, owners:{}, custom:{}, guestEdits:{}, filter:'all', tab:'canvas', sel:'head', dishMode:'real', currency:'ISK', notes:'',
     hc:{adults:80,kids:0,elderly:6},
     tables:{
       head:{name:'Lucita & family',seats:10,note:'2 square tables joined. Comfort seat for Lucita on the aisle toward the elevator. Clear sightline to the screen.'},
@@ -610,7 +673,7 @@ function merge(d,s){
   o.tables={};
   for(const k in d.tables)o.tables[k]=Object.assign({},d.tables[k],(s.tables||{})[k]||{});
   ['shout','speakers','budget'].forEach(k=>{if(!Array.isArray(s[k]))o[k]=d[k];});
-  ['done','owners','custom'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')o[k]={};});
+  ['done','owners','custom','guestEdits'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')o[k]={};});
   return o;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -723,6 +786,32 @@ function renderBoard(){
       </article>`;}).join('')}</div></section>`;
   }).join('');
 }
+
+/* ---------- Guest list ---------- */
+let gFilter='all';
+// Only edits are saved, so later updates to GUESTS still reach every browser.
+const guests=()=>GUESTS.map(([name,people,reply],i)=>Object.assign({n:i+1,name,people,reply,speech:false,note:''},S.guestEdits[i+1]));
+function renderGuestTotals(){
+  const c={yes:0,maybe:0,none:0,no:0};
+  guests().forEach(g=>{c[g.reply]+=+g.people||0;});
+  $('#gsum').innerHTML=`<b>${c.yes}</b> people coming, up to ${c.yes+c.maybe+c.none} if every maybe and no reply says yes.`;
+  const sp=guests().filter(g=>g.speech);
+  $('#gspeech').textContent=sp.length?'Speeches: '+sp.map(g=>g.name).join(', '):'No speeches marked yet.';
+  $('#gfilters').innerHTML=[['all','Everyone']].concat(REPLIES).map(([k,l])=>`<button class="chip" data-gfilter="${k}" aria-pressed="${gFilter===k}">${l}<span class="n">${k==='all'?c.yes+c.maybe+c.none+c.no:c[k]}</span></button>`).join('')+`<button class="chip" data-gfilter="speech" aria-pressed="${gFilter==='speech'}">Speeches<span class="n">${sp.length}</span></button>`;
+}
+function renderGuests(){
+  renderGuestTotals();
+  const list=guests().filter(g=>gFilter==='all'||(gFilter==='speech'?g.speech:g.reply===gFilter));
+  $('#glist').innerHTML=list.length?list.map(g=>`<li class="guest ${g.reply}"><input type="checkbox" class="cb" data-gcheck="${g.n}"${g.reply==='yes'?' checked':''} aria-label="Guest ${g.n} is coming"><span class="gn">${g.n}</span>
+    <input class="gname" data-gfield="${g.n}|name" value="${esc(g.name)}" aria-label="Name of guest ${g.n}">
+    <input class="gp" type="number" min="1" max="20" data-gfield="${g.n}|people" value="${esc(g.people)}" aria-label="Final headcount for party ${g.n}" title="Final headcount">
+    <select data-gfield="${g.n}|reply" aria-label="Reply from guest ${g.n}">${REPLIES.map(([k,l])=>`<option value="${k}"${g.reply===k?' selected':''}>${l}</option>`).join('')}</select>
+    <input class="gnote" data-gfield="${g.n}|note" value="${esc(g.note)}" placeholder="Add note" aria-label="Note for guest ${g.n}">
+    <button type="button" class="toggle" data-gspeech="${g.n}" aria-pressed="${!!g.speech}">Speech</button></li>`).join(''):'<li class="empty">No guests here yet.</li>';
+}
+
+function editGuest(n,f,v){S.guestEdits[n]=Object.assign({},S.guestEdits[n],{[f]:v});save();renderGuestTotals();}
+function setReply(n,v,row){editGuest(n,'reply',v);row.className='guest '+v;row.querySelector('.cb').checked=v==='yes';row.querySelector('select').value=v;}
 
 /* ---------- Seating ---------- */
 function seatPositions(g,n){
@@ -1050,13 +1139,15 @@ function setTab(t){
 function renderTasks(){renderHeader();renderFilters();renderBoard();renderPath();}
 function renderSeating(){renderPlan();renderSeatTotals();renderInspector();renderTList();}
 function renderShow(){renderRoster();renderTimeline();}
-function renderAll(){renderCountdown();renderHC();renderTasks();renderSeating();renderShow();renderQty();renderBudget();$('#notes').value=S.notes||'';const hs=(location.hash||'').slice(1);setTab(['canvas','seating','path','show','qty'].includes(hs)?hs:(S.tab||'canvas'));}
+function renderAll(){renderCountdown();renderHC();renderTasks();renderGuests();renderSeating();renderShow();renderQty();renderBudget();$('#notes').value=S.notes||'';const hs=(location.hash||'').slice(1);setTab(['canvas','guests','seating','path','show','qty'].includes(hs)?hs:(S.tab||'canvas'));}
 
 /* ---------- Events ---------- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-tab],[data-filter],[data-dish],[data-cur],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
+  const el=e.target.closest('[data-tab],[data-gfilter],[data-gspeech],[data-filter],[data-dish],[data-cur],[data-del],[data-table],[data-seat],[data-ready],[data-delshout],[data-delbudget],[data-act]');
   if(!el)return;
   if(el.dataset.tab){setTab(el.dataset.tab);save();window.scrollTo({top:Math.min(window.scrollY,document.querySelector('.tabs-bar').offsetTop),behavior:'smooth'});}
+  else if(el.dataset.gspeech){const on=el.getAttribute('aria-pressed')!=='true';el.setAttribute('aria-pressed',on);editGuest(el.dataset.gspeech,'speech',on);}
+  else if(el.dataset.gfilter){gFilter=el.dataset.gfilter;renderGuests();}
   else if(el.dataset.filter){S.filter=el.dataset.filter;save();renderFilters();renderBoard();}
   else if(el.dataset.cur){S.currency=el.dataset.cur;save();renderQty();renderBudget();}
   else if(el.dataset.dish){
@@ -1097,7 +1188,8 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.dataset.task){S.done[t.dataset.task]=t.checked;if(!t.checked)delete S.done[t.dataset.task];save();renderTasks();}
+  if(t.dataset.gcheck)setReply(t.dataset.gcheck,t.checked?'yes':'none',t.closest('.guest'));
+  else if(t.dataset.task){S.done[t.dataset.task]=t.checked;if(!t.checked)delete S.done[t.dataset.task];save();renderTasks();}
   else if(t.id==='import-file'&&t.files&&t.files[0]){
     const r=new FileReader();
     r.onload=()=>{try{const data=JSON.parse(r.result);S=merge(seed(),data);save();renderAll();}catch(err){alert('That file is not a board export. Choose a .json file made with Export JSON.');}t.value='';};
@@ -1115,6 +1207,10 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
   if(d.hc){S.hc[d.hc]=Math.max(0,parseInt(t.value,10)||0);save();renderHC();renderSeatTotals();renderQty();renderBudgetTotals();}
+  else if(d.gfield){
+    const [n,f]=d.gfield.split('|'),v=f==='people'?Math.max(1,Math.min(20,parseInt(t.value,10)||1)):t.value;
+    if(f==='reply')setReply(n,v,t.closest('.guest'));else editGuest(n,f,v);
+  }
   else if(d.owner){S.owners[d.owner]=t.value;save();}
   else if(d.tfield){const tb=S.tables[S.sel];if(!tb)return;tb[d.tfield]=d.tfield==='seats'?Math.max(0,Math.min(24,parseInt(t.value,10)||0)):t.value;save();renderPlan();renderSeatTotals();renderTList();}
   else if(d.sfield){const [coll,id,f]=d.sfield.split('|');const o=S[coll].find(x=>x.id===id);if(!o)return;o[f]=f==='dur'?Math.max(0,parseInt(t.value,10)||0):t.value;save();renderTimeline();if(f==='dur'){const lead=document.querySelector('#roster .lead');if(lead){const total=S.speakers.reduce((a,s)=>a+(+s.dur||0),0);lead.textContent=lead.textContent.replace(/run \d+ min/,'run '+total+' min');}}}
